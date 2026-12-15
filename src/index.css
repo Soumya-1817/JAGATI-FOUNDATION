@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Archivo", system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", "Space Grotesk", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-obsidian: #0e4d35;
+  --color-obsidian-soft: #146345;
+  --color-ocean: #0b4f7a;
+  --color-ocean-soft: #116499;
+  --color-emerald: #0e4d35;
+  --color-emerald-bright: #177853;
+  --color-saffron: #e06419;
+  --color-teal: #0b5f8a;
+  --color-ink: #0f1714;
+  --color-ink-muted: #2c3a35;
+  --color-rule: #dde2e6;
+  --color-rule-dark: rgba(255, 255, 255, 0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-saffron);
+    color: #ffffff;
+  }
+}
+
+/* Luminous white-first hero canvas with gentle triad brand glows */
+.bg-hero-luminous {
+  background:
+    radial-gradient(circle at 86% 22%, rgba(11, 79, 122, 0.085) 0%, transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(224, 100, 25, 0.075) 0%, transparent 44%),
+    radial-gradient(circle at 52% 8%, rgba(14, 77, 53, 0.06) 0%, transparent 48%),
+    #ffffff;
+}
+
+.bg-header-luminous {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(11, 79, 122, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 8% 85%, rgba(14, 77, 53, 0.06) 0%, transparent 45%),
+    #ffffff;
+}
+
+/* Clean sharp-edged scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ocean);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-saffron);
+}
