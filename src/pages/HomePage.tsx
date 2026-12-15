@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   ChevronRight,
   Handshake,
   Layers,
@@ -73,6 +74,7 @@ const ACCENT_STYLES = {
 export const HomePage: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [activeObj, setActiveObj] = useState<number>(0);
+  const [mobileOpenObj, setMobileOpenObj] = useState<number | null>(0);
 
   const heroTiltX = useMotionValue(0.5);
   const heroTiltY = useMotionValue(0.5);
@@ -452,7 +454,95 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-rule bg-white">
+          {/* Mobile & Tablet Inline Accordion (content opens directly below clicked objective) */}
+          <div className="lg:hidden border border-rule divide-y divide-rule bg-white">
+            {OBJECTIVES.map((obj, idx) => {
+              const isOpen = mobileOpenObj === idx;
+              return (
+                <div key={obj.code}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setMobileOpenObj(isOpen ? null : idx)}
+                    className={`relative w-full text-left px-4 sm:px-5 py-4 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
+                      isOpen ? 'bg-ocean text-white' : 'bg-canvas hover:bg-white text-ink'
+                    }`}
+                  >
+                    {isOpen && (
+                      <span className="absolute left-0 top-0 bottom-0 w-1 bg-saffron" />
+                    )}
+                    <div className="flex items-start gap-3">
+                      <span
+                        className={`font-condensed text-xl font-bold leading-none pt-0.5 ${
+                          isOpen ? 'text-saffron' : 'text-emerald'
+                        }`}
+                      >
+                        {obj.numeral}.
+                      </span>
+                      <div>
+                        <div
+                          className={`font-mono text-[10px] uppercase tracking-[0.16em] font-medium ${
+                            isOpen ? 'text-white/80' : 'text-ink-muted'
+                          }`}
+                        >
+                          {obj.tag}
+                        </div>
+                        <div className="mt-0.5 font-display text-sm sm:text-base font-bold leading-snug">
+                          {obj.title}
+                        </div>
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-saffron' : 'text-ink-muted'
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: EXPO_OUT }}
+                        className="overflow-hidden bg-surface border-t border-rule"
+                      >
+                        <div className="p-5 space-y-4">
+                          <div className="flex items-center justify-between border-b border-rule pb-3">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-saffron font-semibold">
+                              {obj.code} // {obj.tag}
+                            </span>
+                            <span className="font-condensed text-2xl font-bold text-ink/20">
+                              0{idx + 1} / 07
+                            </span>
+                          </div>
+                          <h3 className="font-display text-xl font-bold text-ink leading-snug">
+                            {obj.numeral}) {obj.title}
+                          </h3>
+                          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                            {obj.description}
+                          </p>
+                          <div className="pt-3 border-t border-rule">
+                            <Link
+                              to="/programmes"
+                              className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
+                            >
+                              <span>See Translating Programmes</span>
+                              <ArrowRight className="h-4 w-4" />
+                            </Link>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop Side-by-Side Split */}
+          <div className="hidden lg:grid lg:grid-cols-12 border border-rule bg-white">
             {/* Left Index List */}
             <div className="lg:col-span-5 divide-y divide-rule border-b lg:border-b-0 lg:border-r border-rule bg-canvas">
               {OBJECTIVES.map((obj, idx) => {
