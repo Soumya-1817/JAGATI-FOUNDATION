@@ -58,14 +58,14 @@ export interface NewsArticle {
   quote?: string;
 }
 
+const asset = (relPath: string) => `${import.meta.env.BASE_URL}images/${relPath}`;
+
 export const BRAND = {
   name: 'JAGATI Foundation',
   fullName: 'Joint Action For Growth And Transformative Initiatives',
   tagline: 'Sustainable Pathways for Inclusive Development',
-  logoUrl:
-    'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-08-26-at-10.52.55-W9sYkQLPyjaQ24Ol.jpeg',
-  qrCodeUrl:
-    'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=806,fit=crop/QGny2MqzHCqlDWew/scan-pay-jGCXFnlpQ3oAIG7s.jpg',
+  logoUrl: asset('brand/jagati-logo.jpg'),
+  qrCodeUrl: asset('brand/donate-upi-qr.jpg'),
   website: 'https://www.jagatifoundation.org',
   email: 'contact@jagatifoundation.org',
   phone: '+91 7008756629',
@@ -112,43 +112,37 @@ export const BRAND = {
 export const HERO_SLIDES = [
   {
     id: '01',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc03292---copy-x7DTWeBsjT3xEzyw.JPG',
+    image: asset('hero/hero-01.jpg'),
     location: 'Rural Odisha // Grassroots Communities',
     caption: 'Empowering Tribal & Rural Futures Through Community Ownership',
   },
   {
     id: '02',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc05618-JillIeUNvIfeD0Da.JPG',
+    image: asset('hero/hero-02.jpg'),
     location: 'Field Engagement // Participatory Action',
     caption: 'Strengthening Local Institutions, Collectives & Village Governance',
   },
   {
     id: '03',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc03335-OC5vnUp8KzHjizXF.JPG',
+    image: asset('hero/hero-03.jpg'),
     location: 'Collective Livelihoods // Inclusive Growth',
     caption: 'Bridging Policy, Scientific Knowledge & Grassroots Practice',
   },
   {
     id: '04',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/ginger-harvesting-MBuxk25yN0DL2oZI.jpg',
+    image: asset('hero/hero-04-ginger.jpg'),
     location: 'Agroecology & Value Chains // Sustainable Farms',
     caption: 'Climate-Resilient Agriculture, Indigenous Crops & Farm Enterprises',
   },
   {
     id: '05',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-04-16-at-10.49.06-5zSCCe5HqkKKk9Ss.jpeg',
+    image: asset('hero/hero-05-koraput.jpg'),
     location: 'Koraput District // Nutrition & Education',
     caption: 'Kitchen Gardens, Dietary Diversity & Early Childhood Learning',
   },
   {
     id: '06',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc_0787-kPluec0jjgW5AKtf.JPG',
+    image: asset('hero/hero-06.jpg'),
     location: 'Resilient Ecosystems // J-100 Initiative',
     caption: 'Co-Creating Pathways Where People & Ecosystems Thrive Together',
   },
@@ -232,8 +226,7 @@ export const WHO_WE_ARE = {
   vision: {
     statement:
       'To create a just, inclusive, and sustainable society where marginalized communities realize their full potential through empowered institutions, resilient livelihoods, and equitable access to resources and opportunities.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=551,fit=crop/QGny2MqzHCqlDWew/dsc03093-phaxcdxsTGKxawaN.JPG',
+    image: asset('about/vision.jpg'),
   },
   mission: {
     points: [
@@ -242,8 +235,7 @@ export const WHO_WE_ARE = {
       'Promoting environment-friendly and climate-resilient practices;',
       'Facilitating evidence-based policy and multi-stakeholder collaborations.',
     ],
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=663,fit=crop/QGny2MqzHCqlDWew/dsc04803-EGTjQRD6LUA2RmzK.JPG',
+    image: asset('about/mission.jpg'),
   },
   coreValues: [
     {
@@ -283,8 +275,7 @@ export const WHO_WE_ARE = {
         'Designing durable systems where ecological balance and household prosperity reinforce each other across generations.',
     },
   ],
-  coreValuesImage:
-    'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc08624-sxkRwXP79eViI7Ig.JPG',
+  coreValuesImage: asset('about/core-values.jpg'),
   approach: {
     paragraphs: [
       'At JAGATI Foundation, our approach is rooted in the belief that sustainable development must be people-centered, evidence-driven, and environmentally responsible. We work closely with rural, tribal, and marginalized communities to co-create solutions that are locally relevant, inclusive, and sustainable over the long term.',
@@ -293,8 +284,7 @@ export const WHO_WE_ARE = {
       'JAGATI Foundation emphasizes convergence and collaboration, working with government agencies, civil society, academic institutions, and CSR partners to scale impact and enhance resource efficiency. We also align our programmes with ESG principles and national development priorities, ensuring that our work contributes to broader social, environmental, and governance outcomes.',
       'Through innovation, partnership, and a commitment to equity, JAGATI strives to build resilient communities and sustainable ecosystems for a better future.',
     ],
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc01241-WveHUwuPeV9lx0jt.JPG',
+    image: asset('about/approach.jpg'),
   },
 };
 
@@ -303,8 +293,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Dr. Bijaya Kumar Nayak',
     credentials: 'PGDDM, M.Phil., Ph.D.',
     role: 'Founder-Cum-Managing Trustee',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=860,fit=crop/QGny2MqzHCqlDWew/bijaya-kumar-nayak-photo-BAEnmaQUs9zBgtUC.jpg',
+    photo: asset('trustees/bijaya-kumar-nayak.jpg'),
     highlights: [
       '15+ Years in Rural Development, Sustainable Livelihoods & Agroecology',
       'Ph.D. (NCDS, Utkal University); M.Phil. in Tribal Studies; ICSSR & OKP (Netherlands) Fellow',
@@ -320,8 +309,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Prof. Ajit Kumar Hota',
     credentials: 'PhD (Ag.)',
     role: 'Trustee Member',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=501,fit=crop/QGny2MqzHCqlDWew/download-bS12ZcxSTq3CEN3u.png',
+    photo: asset('trustees/ajit-kumar-hota.png'),
     highlights: [
       '~40 Years in Agricultural Research & Extension (OUAT)',
       'Former Professor, Senior Pathologist & Officer-in-Charge, Centre for Pulses Research',
@@ -336,8 +324,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Dr. Pabitra Kumar Panda',
     credentials: 'MBBS, MD (Dermatology, Venereology & Leprosy)',
     role: 'Trustee Member',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=477,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-01-05-at-22.12.52-VrL0M8PZ1Mg1J8g4.jpeg',
+    photo: asset('trustees/pabitra-kumar-panda.jpg'),
     highlights: [
       '12+ Years in Clinical Medicine & Public Health Service',
       'Dermatologist, Government of Odisha; Former Tata Steel Rural Dev. Society',
@@ -352,8 +339,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Dr. Chita Ranjan Dash',
     credentials: 'PhD (Economics), LL.B',
     role: 'Trustee Member',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=855,fit=crop/QGny2MqzHCqlDWew/chit-sir-Rz2rSZtU4fah7iQy.jpg',
+    photo: asset('trustees/chita-ranjan-dash.jpg'),
     highlights: [
       '27+ Years Research & Teaching; Senior Research Officer at NCDS, Bhubaneswar',
       '39+ Externally Funded Projects, 34+ Research Articles & Multiple Books',
@@ -369,8 +355,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Dr. Duttanjali Rout',
     credentials: 'M.Sc., M.Tech., Ph.D. (IIT Kharagpur)',
     role: 'Trustee Member & Head - HR',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=843,fit=crop/QGny2MqzHCqlDWew/_dsc2344-EmQq8PRhqVVVHjst.jpg',
+    photo: asset('trustees/duttanjali-rout.jpg'),
     highlights: [
       'Ph.D. in Geology & M.Tech. in Exploration Geosciences from IIT Kharagpur',
       'Geoscientist researching earth system processes & mineral/natural resource systems',
@@ -385,8 +370,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Mr. Goutam Kumar Mohanty',
     credentials: 'PGDDM, M.Phil.',
     role: 'Trustee Member',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=962,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-01-05-at-21.23.09-BNgioDkrFFZGquHC.jpeg',
+    photo: asset('trustees/goutam-kumar-mohanty.jpg'),
     highlights: [
       '20+ Years in Social & Rural Development, Financial Inclusion & M&E',
       'State Lead Consultant (CSR); Former OPELIP (IFAD), OTELP Plus & NERLP (World Bank)',
@@ -402,8 +386,7 @@ export const TRUSTEES: Trustee[] = [
     name: 'Ms. Subhashree Paital',
     credentials: 'MSW, PGDCA',
     role: 'Trustee Member',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=951,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-01-05-at-12.38.12-tpZxHNnTxVblI70k.jpeg',
+    photo: asset('trustees/subhashree-paital.jpg'),
     highlights: [
       '12+ Years in Community Development, Gender & PVTG Livelihoods',
       'Project Associate (Shree Anna Abhiyan) at NCDS, Bhubaneswar; Former OPELIP Manager',
@@ -422,8 +405,7 @@ export const TEAM: TeamMember[] = [
     name: 'Dr. Bijaya Kumar Nayak',
     credentials: 'PGDDM, M.Phil., Ph.D.',
     role: 'Founder & Executive Director',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=860,fit=crop/QGny2MqzHCqlDWew/bijaya-kumar-nayak-photo-BAEnmaQUs9zBgtUC.jpg',
+    photo: asset('trustees/bijaya-kumar-nayak.jpg'),
     focus: 'Institutional Strategy, Governance & Policy Convergence',
     highlights: [
       'Founder-Cum-Managing Trustee & Executive Director of JAGATI Foundation',
@@ -439,8 +421,7 @@ export const TEAM: TeamMember[] = [
     name: 'Dr. Duttanjali Rout',
     credentials: 'M.Sc., M.Tech., Ph.D. (IIT Kharagpur)',
     role: 'Head - HR',
-    photo:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=843,fit=crop/QGny2MqzHCqlDWew/_dsc2344-EmQq8PRhqVVVHjst.jpg',
+    photo: asset('trustees/duttanjali-rout.jpg'),
     focus: 'Organizational Development, Geosciences & Capacity Systems',
     highlights: [
       'Doctorate in Geology & M.Tech. in Exploration Geosciences (IIT Kharagpur)',
@@ -529,8 +510,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI-Livelihoods & Economic Development Initiatives (J-LEDI) is envisioned as an integrated and community-led approach to strengthening sustainable livelihoods, economic resilience and self-reliance among rural, tribal and marginalized communities. Recognizing that livelihoods are closely linked with natural resources, agriculture, skills, institutions, markets and entrepreneurship, J-LEDI promotes diversified and sustainable livelihood opportunities through climate-resilient agriculture, Non-Timber Forest Products (NTFPs), livestock, value addition, producer institutions and rural enterprises. The initiative focuses on strengthening farmers, women, youth and community institutions by improving their access to skills, technology, finance, markets and development opportunities. By combining traditional knowledge, local resources, innovation and enterprise development, J-LEDI aims to create Sustainable and Resilient Livelihood Communities (SRLC) where households and community institutions are empowered to build dignified, economically secure and environmentally sustainable futures.',
     closingNote:
       'Together, these initiatives position J-LEDI as a comprehensive platform for promoting sustainable livelihoods, economic empowerment, entrepreneurship and community resilience, ensuring that rural and tribal communities are not merely beneficiaries of development but active participants and leaders in shaping their own economic futures.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/ginger-harvesting-MBuxk25yN0DL2oZI.jpg',
+    image: asset('hero/hero-04-ginger.jpg'),
     components: [
       {
         title: 'Community Institutions & Rural Enterprise',
@@ -593,8 +573,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI-Climate Resilience Initiatives (J-CRI) is envisioned as an integrated, community-led approach to strengthening sustainable livelihoods and climate resilience among tribal and rural communities. Recognizing that agriculture, livestock, nutrition, natural resources and climate adaptation are deeply interconnected, the initiative brings these areas together within a holistic climate-resilient livelihood system. J-CRI promotes climate-resilient farming through millets, pulses, indigenous crops and horticulture; strengthens livestock-based livelihoods; supports kitchen and nutrition gardens; and encourages soil and water conservation, agroforestry and the sustainable management of non-timber forest products (NTFPs). By combining traditional knowledge, biodiversity, sustainable natural-resource management and modern scientific approaches, J-CRI aims to develop Climate-Resilient Rural Villages (CRRV) where communities play a central role in planning and implementing solutions for long-term resilience.',
     closingNote:
       'Through J-100 learning villages, the JACK Fellowship, and women-led climate leadership, J-CRI transforms local ecological wisdom and scientific GIS insights into enduring village-level climate resilience.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc_0787-kPluec0jjgW5AKtf.JPG',
+    image: asset('hero/hero-06.jpg'),
     components: [
       {
         title: 'Landscape Restoration',
@@ -652,8 +631,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI Food, Nutrition & Health Initiatives (J-FNHI) is envisioned as an integrated, community-led approach to improving food and nutrition security, health and well-being among rural, tribal and marginalized communities. Recognizing the close relationship between agriculture, food, nutrition, health, sanitation and environmental conditions, J-FNHI promotes locally appropriate and sustainable solutions for healthier communities. The initiative focuses on nutrition-sensitive agriculture, kitchen gardens, maternal and child nutrition, healthy food practices, WASH and environmental health, while strengthening community awareness and local institutions to develop Healthy, Nutrition-Secure and Resilient Communities (HNSRC).',
     closingNote:
       'Together, these initiatives position J-FNHI as a comprehensive platform for strengthening food and nutrition security, maternal and child well-being, healthy food practices, WASH and community health, with a special focus on rural, tribal and marginalized communities.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=433,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-04-16-at-10.49.05-1-agMfjOipvkWoTUqz.jpeg',
+    image: asset('news/koraput-01.jpg'),
     components: [
       {
         title: 'Traditional Food & Nutrition Knowledge',
@@ -696,8 +674,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI Women Empowerment Initiatives (J-WEI) is envisioned as an integrated and community-led approach to promoting gender equity, social inclusion, economic empowerment and leadership among women, youth and marginalized communities. Recognizing that sustainable development requires equal opportunities, participation and decision-making, J-WEI focuses on strengthening women’s institutions, promoting rights awareness, improving financial inclusion and supporting access to social protection and development entitlements. Through collective action, capacity building and institutional strengthening, J-WEI aims to build Empowered, Inclusive and Gender-Responsive Communities (EIGRC).',
     closingNote:
       'Together, these initiatives position J-WEI as a comprehensive platform for advancing gender equity, women’s empowerment, social inclusion, financial security, rights awareness and grassroots leadership.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc05618-JillIeUNvIfeD0Da.JPG',
+    image: asset('hero/hero-02.jpg'),
     components: [
       {
         title: 'Promotion & Strengthening of Collectives',
@@ -740,8 +717,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI-Rights, Institutions & Governance Initiatives (J-RIGI) is envisioned as an integrated, rights-based and community-led approach to strengthening democratic participation, accountable institutions and access to legal and development entitlements among rural, tribal and marginalized communities. Recognizing that sustainable development depends on informed citizens, responsive institutions and effective local governance, J-RIGI promotes participatory planning, awareness of rights, secure access to land and natural resources, convergence with government programmes and capacity building of local institutions.',
     closingNote:
       'Together, these initiatives position J-RIGI as a comprehensive platform for advancing community rights, participatory planning, institutional strengthening, access to entitlements and accountable local governance.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc03335-OC5vnUp8KzHjizXF.JPG',
+    image: asset('hero/hero-03.jpg'),
     components: [
       {
         title: 'Participatory Village Development Planning',
@@ -789,8 +765,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI-Environment & Disaster Resilience Initiatives (J-EDRI) is envisioned as an integrated, science-based and community-centred approach to strengthening environmental sustainability, natural resource management and disaster resilience. Recognizing the close relationship between geology, land, water, ecosystems, climate and human livelihoods, J-EDRI promotes the application of geosciences, spatial information and local knowledge in development planning—focusing on groundwater and soil management, disaster risk reduction, geo-based planning, responsible mining and ecological restoration.',
     closingNote:
       'Together, these initiatives position J-EDRI as a comprehensive platform for integrating environmental sustainability, geospatial science, climate adaptation and disaster resilience into community development.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc01241-WveHUwuPeV9lx0jt.JPG',
+    image: asset('about/approach.jpg'),
     components: [
       {
         title: 'Geo-Based Rural Development Planning',
@@ -843,8 +818,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
       'JAGATI-Research, Knowledge & Policy Engagement Initiatives (J-RKPEI) is envisioned as an integrated platform for generating evidence, strengthening knowledge systems and promoting informed policy and development practice. Recognizing that effective and sustainable development requires reliable evidence, community knowledge and continuous learning, J-RKPEI undertakes baseline studies, action research, impact assessments, documentation and knowledge-sharing initiatives across JAGATI’s thematic areas while fostering dialogue among communities, researchers, government institutions and civil society.',
     closingNote:
       'Together, these initiatives position J-RKPEI as a comprehensive platform connecting grassroots experiences with wider institutional learning and evidence-based policy decision-making.',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc08624-sxkRwXP79eViI7Ig.JPG',
+    image: asset('about/core-values.jpg'),
     components: [
       {
         title: 'Baseline, Impact & Action Research',
@@ -900,8 +874,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     excerpt:
       'Kitchen garden seed distribution, nutrition awareness sessions with parents and Anganwadi workers, and early-learning slates distributed to children in Jalaput Gram Panchayat.',
     images: [
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=433,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-04-16-at-10.49.05-1-agMfjOipvkWoTUqz.jpeg',
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=414,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-04-16-at-10.49.03-1-N1sEWqjz0gkYq0Pj.jpeg',
+      asset('news/koraput-01.jpg'),
+      asset('news/koraput-02.jpg'),
     ],
     paragraphs: [
       'Koraput, April 15: In a commendable initiative aimed at improving community health and child education, JAGATI Foundation organized a kitchen garden seed distribution and awareness programme at Jalaput Gram Panchayat under Nandapur Block of Koraput district on Tuesday.',
@@ -926,8 +900,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     excerpt:
       'Farmers’ interaction and technical planning in Gumma Block to launch low-investment mushroom cultivation, spawn supply, training, and local market linkages.',
     images: [
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=623,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-12-06-at-20.08.30-XEwe2HjALaAk4Dm3.jpeg',
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=648,fit=crop/QGny2MqzHCqlDWew/whatsapp-image-2026-12-06-at-20.05.32-7gdk0ozqFsqJUnzh.jpeg',
+      asset('news/gajapati-01.jpg'),
+      asset('news/gajapati-02.jpg'),
     ],
     paragraphs: [
       'JAGATI Foundation organised an interaction meeting with farmers at Gangapur village under Kujasingh Gram Panchayat, Gumma Block, Gajapati district, Odisha, to explore opportunities for promoting mushroom cultivation as a supplementary livelihood and an affordable source of nutritious food for rural households.',
@@ -951,7 +925,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     excerpt:
       'Completion of all essential statutory registrations—NITI Aayog NGO Darpan Unique ID, PAN, Official Bank Account, and Income Tax 12A & 80G certifications—opening doors for CSR and institutional grants.',
     images: [
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/QGny2MqzHCqlDWew/dsc03292---copy-x7DTWeBsjT3xEzyw.JPG',
+      asset('hero/hero-01.jpg'),
     ],
     paragraphs: [
       'JAGATI Foundation is pleased to announce that it has successfully completed all essential statutory registrations required to undertake charitable and development activities across India. The Foundation has obtained its NGO Darpan Unique ID from NITI Aayog, Permanent Account Number (PAN), official Bank Account, and Income Tax registrations under Sections 12A and 80G, making it fully compliant to receive grants, donations, CSR contributions, and philanthropic support from individuals, corporate organizations, government agencies, and national and international funding institutions.',
@@ -971,8 +945,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
 export const WORK_WITH_US = {
   intro:
     'JAGATI Foundation invites donors, funding agencies, government institutions, and corporate CSR partners to collaborate in advancing inclusive and sustainable development. With a strong grassroots presence and expertise in livelihoods, climate resilience, natural resource management, and community institution building, the Foundation is committed to delivering measurable and lasting impact among rural and marginalized communities.',
-  image:
-    'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=692,fit=crop/QGny2MqzHCqlDWew/dsc03335-OC5vnUp8KzHjizXF.JPG',
+  image: asset('hero/hero-03.jpg'),
   tracks: [
     {
       id: 'partnership',
