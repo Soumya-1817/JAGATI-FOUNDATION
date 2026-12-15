@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
@@ -73,8 +73,39 @@ const ACCENT_STYLES = {
 
 export const HomePage: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
   const [activeObj, setActiveObj] = useState<number>(0);
   const [mobileOpenObj, setMobileOpenObj] = useState<number | null>(0);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const goToNextSlide = () => {
+    setSlideDirection(1);
+    setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  const goToPrevSlide = () => {
+    setSlideDirection(-1);
+    setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const handleSwipeStart = (x: number, y: number) => {
+    swipeStartRef.current = { x, y };
+  };
+
+  const handleSwipeEnd = (x: number, y: number) => {
+    if (!swipeStartRef.current) return;
+    const dx = x - swipeStartRef.current.x;
+    const dy = y - swipeStartRef.current.y;
+    swipeStartRef.current = null;
+
+    if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        goToNextSlide();
+      } else {
+        goToPrevSlide();
+      }
+    }
+  };
 
   const heroTiltX = useMotionValue(0.5);
   const heroTiltY = useMotionValue(0.5);
@@ -96,10 +127,11 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     const timer = setInterval(() => {
+      setSlideDirection(1);
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, []);
+  }, [slideIdx]);
 
   const currentSlide = HERO_SLIDES[slideIdx];
   const totalComponents = PROGRAMMES.reduce((sum, p) => sum + p.components.length, 0);
@@ -202,14 +234,39 @@ export const HomePage: React.FC = () => {
                 className="hidden sm:block absolute -bottom-3 -right-3 top-3 left-3 border-2 border-ocean/25 bg-ocean/5 pointer-events-none"
               />
 
-              <div className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-white overflow-hidden shadow-sm">
+              <div
+                onTouchStart={(e) => {
+                  const t = e.changedTouches[0];
+                  if (t) handleSwipeStart(t.clientX, t.clientY);
+                }}
+                onTouchEnd={(e) => {
+                  const t = e.changedTouches[0];
+                  if (t) handleSwipeEnd(t.clientX, t.clientY);
+                }}
+                onPointerDown={(e) => {
+                  if (e.pointerType === 'touch') return;
+                  if ((e.target as HTMLElement).closest('button')) return;
+                  handleSwipeStart(e.clientX, e.clientY);
+                }}
+                onPointerUp={(e) => {
+                  if (e.pointerType === 'touch') return;
+                  handleSwipeEnd(e.clientX, e.clientY);
+                }}
+                className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-white overflow-hidden shadow-sm touch-pan-y select-none cursor-grab active:cursor-grabbing"
+              >
                 <span className="pointer-events-none absolute top-0 left-0 z-20 h-3.5 w-3.5 border-t-3 border-l-3 border-saffron" />
                 <span className="pointer-events-none absolute bottom-0 right-0 z-20 h-3.5 w-3.5 border-b-3 border-r-3 border-emerald" />
 
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={currentSlide.id}
-                    initial={{ clipPath: 'inset(0 0 0 100%)', scale: 1.05 }}
+                    initial={{
+                      clipPath:
+                        slideDirection >= 0
+                          ? 'inset(0 0 0 100%)'
+                          : 'inset(0 100% 0 0)',
+                      scale: 1.05,
+                    }}
                     animate={{ clipPath: 'inset(0 0 0 0%)', scale: 1 }}
                     exit={{ opacity: 0.99 }}
                     transition={{ duration: 0.7, ease: EXPO_OUT }}
@@ -218,7 +275,8 @@ export const HomePage: React.FC = () => {
                     <img
                       src={currentSlide.image}
                       alt={currentSlide.caption}
-                      className="h-full w-full object-cover"
+                      draggable={false}
+                      className="h-full w-full object-cover pointer-events-none"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
                   </motion.div>
@@ -245,11 +303,7 @@ export const HomePage: React.FC = () => {
                     <button
                       type="button"
                       aria-label="Previous field image"
-                      onClick={() =>
-                        setSlideIdx(
-                          (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                        )
-                      }
+                      onClick={goToPrevSlide}
                       className="flex h-8 w-8 items-center justify-center border border-rule bg-white/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
@@ -257,9 +311,7 @@ export const HomePage: React.FC = () => {
                     <button
                       type="button"
                       aria-label="Next field image"
-                      onClick={() =>
-                        setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)
-                      }
+                      onClick={goToNextSlide}
                       className="flex h-8 w-8 items-center justify-center border border-rule bg-white/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -281,7 +333,10 @@ export const HomePage: React.FC = () => {
                         key={s.id}
                         type="button"
                         aria-label={`View slide ${s.id}`}
-                        onClick={() => setSlideIdx(idx)}
+                        onClick={() => {
+                          setSlideDirection(idx >= slideIdx ? 1 : -1);
+                          setSlideIdx(idx);
+                        }}
                         className="group py-1 cursor-pointer"
                       >
                         <div className="h-[3px] w-full bg-white/30 overflow-hidden">
