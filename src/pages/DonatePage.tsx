@@ -6,6 +6,7 @@ import {
   InteractiveCursorCanvas,
   SectionTag,
   SharpFrame,
+  TiltPicture,
 } from '../components/MotionPrimitives';
 
 const PRESET_AMOUNTS = [1000, 2500, 5000, 10000, 25000];
@@ -139,39 +140,39 @@ export const DonatePage: React.FC = () => {
 
           {/* Right Official UPI Scan & Pay + 80G Card */}
           <div className="lg:col-span-5 space-y-6">
-            <SharpFrame dark className="p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-white/15 pb-4">
+            <SharpFrame className="p-6 sm:p-8 space-y-6 border-t-4 border-t-saffron bg-surface">
+              <div className="flex items-center justify-between border-b border-rule pb-4">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-saffron">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ocean font-semibold">
                     OFFICIAL UPI / SCAN & PAY
                   </div>
-                  <div className="mt-1 font-display text-2xl font-bold text-white">
+                  <div className="mt-1 font-display text-2xl font-bold text-ink">
                     ₹{effectiveAmount.toLocaleString('en-IN')}
                   </div>
                 </div>
-                <ShieldCheck className="h-6 w-6 text-saffron" />
+                <ShieldCheck className="h-6 w-6 text-emerald" />
               </div>
 
-              <div className="bg-white p-3 border border-white/25 mx-auto max-w-[290px]">
+              <TiltPicture className="bg-white p-3 border border-rule mx-auto max-w-[290px] shadow-xs">
                 <img
                   src={BRAND.qrCodeUrl}
                   alt="JAGATI Foundation Scan & Pay UPI QR Code"
                   className="w-full h-auto object-contain"
                 />
-              </div>
+              </TiltPicture>
 
-              <div className="border border-white/15 bg-obsidian p-4 text-xs text-canvas/80 space-y-2">
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-saffron">
+              <div className="border border-rule bg-canvas p-4 text-xs text-ink-muted space-y-1.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-saffron font-semibold">
                   SELECTED CAUSE
                 </div>
-                <div className="text-white font-medium">{selectedCause}</div>
+                <div className="text-ink font-medium text-sm">{selectedCause}</div>
               </div>
 
               <div className="space-y-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowReceiptGuide((v) => !v)}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-saffron px-5 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-obsidian transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-saffron px-5 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-emerald transition-colors cursor-pointer"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Request 80G Receipt After Payment</span>
@@ -179,13 +180,13 @@ export const DonatePage: React.FC = () => {
                 </button>
 
                 {showReceiptGuide && (
-                  <div className="border border-white/25 bg-obsidian p-4 space-y-3 text-xs text-white/90">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-saffron font-semibold">
+                  <div className="border border-rule bg-canvas p-4 space-y-3 text-xs text-ink-muted">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ocean font-semibold">
                       80G RECEIPT DETAILS // SEND TO {BRAND.email}
                     </div>
-                    <p className="leading-relaxed text-white/80">
+                    <p className="leading-relaxed">
                       Copy the pre-filled details below and send them to{' '}
-                      <strong className="text-white">{BRAND.email}</strong> or WhatsApp ({BRAND.phone}) with your UTR reference and PAN:
+                      <strong className="text-ink">{BRAND.email}</strong> or WhatsApp ({BRAND.phone}) with your UTR reference and PAN:
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -195,7 +196,7 @@ export const DonatePage: React.FC = () => {
                           setCopiedReceipt(true);
                           setTimeout(() => setCopiedReceipt(false), 2500);
                         }}
-                        className="border border-saffron bg-saffron px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:bg-white hover:text-obsidian transition-colors cursor-pointer"
+                        className="border border-saffron bg-saffron px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:bg-emerald hover:border-emerald transition-colors cursor-pointer"
                       >
                         {copiedReceipt ? 'Copied Template!' : 'Copy Details'}
                       </button>
@@ -203,7 +204,7 @@ export const DonatePage: React.FC = () => {
                         href={receiptMailHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="border border-white/30 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:bg-white hover:text-obsidian transition-colors"
+                        className="border border-ocean bg-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors"
                       >
                         Open Email App
                       </a>
@@ -211,9 +212,9 @@ export const DonatePage: React.FC = () => {
                   </div>
                 )}
 
-                <p className="font-mono text-[11px] text-canvas/65 text-center leading-relaxed">
+                <p className="font-mono text-[11px] text-ink-muted text-center leading-relaxed">
                   After scanning & paying, send your UTR reference & PAN to{' '}
-                  <span className="text-white">{BRAND.email}</span> to receive your official 80G tax-exemption certificate.
+                  <span className="text-ink font-medium">{BRAND.email}</span> to receive your official 80G tax-exemption certificate.
                 </p>
               </div>
             </SharpFrame>
