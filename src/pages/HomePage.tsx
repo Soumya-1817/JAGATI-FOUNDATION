@@ -152,7 +152,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-7">
               <div className="space-y-6">
                 <ClipReveal>
-                  <div className="inline-flex items-center gap-3 border border-ocean/25 bg-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ocean font-semibold shadow-xs">
+                  <div className="inline-flex items-center gap-3 border border-ocean/25 bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ocean font-semibold shadow-xs">
                     <span className="h-2 w-2 bg-saffron" />
                     <span>PUBLIC CHARITABLE TRUST • INDIA</span>
                   </div>
@@ -193,7 +193,7 @@ export const HomePage: React.FC = () => {
                     </Link>
                     <Link
                       to="/donate"
-                      className="inline-flex items-center gap-2 border border-emerald bg-white px-5 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-emerald transition-colors hover:bg-emerald hover:text-white"
+                      className="inline-flex items-center gap-2 border border-emerald bg-surface px-5 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-emerald transition-colors hover:bg-emerald hover:text-white"
                     >
                       <span>Donate (80G)</span>
                     </Link>
@@ -252,7 +252,7 @@ export const HomePage: React.FC = () => {
                   if (e.pointerType === 'touch') return;
                   handleSwipeEnd(e.clientX, e.clientY);
                 }}
-                className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-white overflow-hidden shadow-sm touch-pan-y select-none cursor-grab active:cursor-grabbing"
+                className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-surface overflow-hidden shadow-sm touch-pan-y select-none cursor-grab active:cursor-grabbing"
               >
                 <span className="pointer-events-none absolute top-0 left-0 z-20 h-3.5 w-3.5 border-t-3 border-l-3 border-saffron" />
                 <span className="pointer-events-none absolute bottom-0 right-0 z-20 h-3.5 w-3.5 border-b-3 border-r-3 border-emerald" />
@@ -278,7 +278,7 @@ export const HomePage: React.FC = () => {
                       draggable={false}
                       className="h-full w-full object-cover pointer-events-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#08120e]/90 via-[#08120e]/35 to-transparent" />
                   </motion.div>
                 </AnimatePresence>
                 {/* Preload remaining hero slides for zero-flash transitions */}
@@ -295,7 +295,7 @@ export const HomePage: React.FC = () => {
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="bg-white/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink"
+                    className="bg-surface/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink"
                   >
                     FIELD ARCHIVE // {currentSlide.id} / 06
                   </motion.span>
@@ -304,7 +304,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       aria-label="Previous field image"
                       onClick={goToPrevSlide}
-                      className="flex h-8 w-8 items-center justify-center border border-rule bg-white/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center border border-rule bg-surface/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                     </button>
@@ -312,7 +312,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       aria-label="Next field image"
                       onClick={goToNextSlide}
-                      className="flex h-8 w-8 items-center justify-center border border-rule bg-white/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center border border-rule bg-surface/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
@@ -510,7 +510,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Mobile & Tablet Inline Accordion (content opens directly below clicked objective) */}
-          <div className="lg:hidden border border-rule divide-y divide-rule bg-white">
+          <div className="lg:hidden border border-rule divide-y divide-rule bg-surface">
             {OBJECTIVES.map((obj, idx) => {
               const isOpen = mobileOpenObj === idx;
               return (
@@ -520,7 +520,7 @@ export const HomePage: React.FC = () => {
                     aria-expanded={isOpen}
                     onClick={() => setMobileOpenObj(isOpen ? null : idx)}
                     className={`relative w-full text-left px-4 sm:px-5 py-4 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
-                      isOpen ? 'bg-ocean text-white' : 'bg-canvas hover:bg-white text-ink'
+                      isOpen ? 'bg-ocean text-white' : 'bg-canvas hover:bg-surface text-ink'
                     }`}
                   >
                     {isOpen && (
@@ -597,7 +597,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Desktop Side-by-Side Split */}
-          <div className="hidden lg:grid lg:grid-cols-12 border border-rule bg-white">
+          <div className="hidden lg:grid lg:grid-cols-12 border border-rule bg-surface">
             {/* Left Index List */}
             <div className="lg:col-span-5 divide-y divide-rule border-b lg:border-b-0 lg:border-r border-rule bg-canvas">
               {OBJECTIVES.map((obj, idx) => {
@@ -610,7 +610,7 @@ export const HomePage: React.FC = () => {
                     className={`relative w-full text-left px-5 py-4 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                       selected
                         ? 'bg-ocean text-white'
-                        : 'hover:bg-white text-ink'
+                        : 'hover:bg-surface text-ink'
                     }`}
                   >
                     {selected && (
@@ -785,7 +785,7 @@ export const HomePage: React.FC = () => {
                               >
                                 {prog.code}
                               </span>
-                              <span className="bg-white/95 border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink font-medium">
+                              <span className="bg-surface/95 border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink font-medium">
                                 {prog.components.length} Components
                               </span>
                             </div>

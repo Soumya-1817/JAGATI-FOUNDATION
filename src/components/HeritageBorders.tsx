@@ -18,11 +18,11 @@ export const HorizontalWovenBorder: React.FC<HorizontalWovenBorderProps> = ({
   if (variant === 'pasapalli') {
     const pid = `pasapalli-${uid}`;
     return (
-      <div className={`w-full overflow-hidden border-y border-rule bg-white ${className}`} aria-hidden>
+      <div className={`w-full overflow-hidden border-y border-rule bg-surface transition-colors ${className}`} aria-hidden>
         <svg className="block w-full h-[10px]" preserveAspectRatio="none">
           <defs>
             <pattern id={pid} width="48" height="10" patternUnits="userSpaceOnUse">
-              <rect width="48" height="10" fill="#FFFFFF" />
+              <rect width="48" height="10" fill="var(--color-surface)" />
               <rect x="2" y="2" width="3" height="3" fill="#0E4D35" />
               <rect x="8" y="2" width="3" height="3" fill="#0E4D35" />
               <rect x="5" y="5" width="3" height="3" fill="#E06419" />
@@ -43,15 +43,15 @@ export const HorizontalWovenBorder: React.FC<HorizontalWovenBorderProps> = ({
   if (variant === 'kumbha') {
     const kid = `kumbha-${uid}`;
     return (
-      <div className={`w-full overflow-hidden border-y border-rule bg-white ${className}`} aria-hidden>
+      <div className={`w-full overflow-hidden border-y border-rule bg-surface transition-colors ${className}`} aria-hidden>
         <svg className="block w-full h-[10px]" preserveAspectRatio="none">
           <defs>
             <pattern id={kid} width="32" height="10" patternUnits="userSpaceOnUse">
-              <rect width="32" height="10" fill="#FFFFFF" />
+              <rect width="32" height="10" fill="var(--color-surface)" />
               <polygon points="0,10 8,2 16,10" fill="#0E4D35" />
               <polygon points="16,10 24,2 32,10" fill="#0B4F7A" />
               <polygon points="6,10 8,6 10,10" fill="#E06419" />
-              <polygon points="22,10 24,6 26,10" fill="#FFFFFF" />
+              <polygon points="22,10 24,6 26,10" fill="var(--color-surface)" />
             </pattern>
           </defs>
           <rect width="100%" height="10" fill={`url(#${kid})`} />
@@ -63,11 +63,11 @@ export const HorizontalWovenBorder: React.FC<HorizontalWovenBorderProps> = ({
   if (variant === 'spire') {
     const sid = `spire-${uid}`;
     return (
-      <div className={`w-full overflow-hidden bg-white border-t border-rule ${className}`} aria-hidden>
+      <div className={`w-full overflow-hidden bg-surface border-t border-rule transition-colors ${className}`} aria-hidden>
         <svg className="block w-full h-[22px]" preserveAspectRatio="none">
           <defs>
             <pattern id={sid} width="140" height="22" patternUnits="userSpaceOnUse">
-              <rect width="140" height="22" fill="#FFFFFF" />
+              <rect width="140" height="22" fill="var(--color-surface)" />
               <rect x="0" y="19" width="140" height="3" fill="#0B4F7A" />
               <rect x="54" y="16" width="32" height="3" fill="#0E4D35" />
               <rect x="59" y="13" width="22" height="3" fill="#E06419" />
@@ -86,11 +86,11 @@ export const HorizontalWovenBorder: React.FC<HorizontalWovenBorderProps> = ({
 
   const did = `diamond-${uid}`;
   return (
-    <div className={`w-full overflow-hidden border-y border-rule bg-white ${className}`} aria-hidden>
+    <div className={`w-full overflow-hidden border-y border-rule bg-surface transition-colors ${className}`} aria-hidden>
       <svg className="block w-full h-[10px]" preserveAspectRatio="none">
         <defs>
           <pattern id={did} width="36" height="10" patternUnits="userSpaceOnUse">
-            <rect width="36" height="10" fill="#FFFFFF" />
+            <rect width="36" height="10" fill="var(--color-surface)" />
             <polygon points="9,2 13,5 9,8 5,5" fill="#E06419" />
             <polygon points="27,2 31,5 27,8 23,5" fill="#0B4F7A" />
             <rect x="17" y="4" width="2" height="2" fill="#0E4D35" />

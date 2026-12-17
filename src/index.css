@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Space Grotesk", "Archivo", system-ui, sans-serif;
   --font-condensed: "Barlow Condensed", "Space Grotesk", sans-serif;
@@ -64,6 +66,75 @@
     radial-gradient(circle at 90% 15%, rgba(11, 79, 122, 0.07) 0%, transparent 45%),
     radial-gradient(circle at 8% 85%, rgba(14, 77, 53, 0.06) 0%, transparent 45%),
     #ffffff;
+}
+
+/* Dark theme overrides */
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #07100d;
+  --color-surface: #0d1a15;
+  --color-obsidian: #0e4d35;
+  --color-obsidian-soft: #146345;
+  --color-ocean: #0b4f7a;
+  --color-ocean-soft: #116499;
+  --color-emerald: #136848;
+  --color-emerald-bright: #1c8c62;
+  --color-saffron: #f0762b;
+  --color-teal: #1778a8;
+  --color-ink: #f1f5f3;
+  --color-ink-muted: #b6c7bf;
+  --color-rule: #1e332a;
+}
+
+html.dark .bg-hero-luminous {
+  background:
+    radial-gradient(circle at 86% 22%, rgba(17, 100, 153, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 12% 85%, rgba(224, 100, 25, 0.12) 0%, transparent 46%),
+    radial-gradient(circle at 52% 8%, rgba(23, 120, 83, 0.14) 0%, transparent 50%),
+    #091410;
+}
+
+html.dark .bg-header-luminous {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(17, 100, 153, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 8% 85%, rgba(23, 120, 83, 0.12) 0%, transparent 46%),
+    #0b1612;
+}
+
+/* Luminous accent legibility on dark surfaces (zero-specificity :where so hover utilities override cleanly) */
+:where(html.dark) .text-ocean {
+  color: #5eb8f2;
+}
+
+:where(html.dark) .text-emerald {
+  color: #47c995;
+}
+
+:where(html.dark) .hover\:text-ocean:hover {
+  color: #0b4f7a;
+}
+
+:where(html.dark) .border-emerald {
+  border-color: #2fb37f;
+}
+
+:where(html.dark) .border-ocean\/25 {
+  border-color: rgba(94, 184, 242, 0.35);
+}
+
+/* Circular ink-spread view transition from the theme toggle button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 /* Clean sharp-edged scrollbar */

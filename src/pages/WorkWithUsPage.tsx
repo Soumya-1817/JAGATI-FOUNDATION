@@ -48,13 +48,13 @@ export const WorkWithUsPage: React.FC = () => {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <TiltPicture className="border border-rule bg-white overflow-hidden border-t-4 border-t-saffron">
+            <TiltPicture className="border border-rule bg-surface overflow-hidden border-t-4 border-t-saffron">
               <img
                 src={WORK_WITH_US.image}
                 alt="Collaborate with JAGATI Foundation"
                 className="h-64 sm:h-72 w-full object-cover"
               />
-              <div className="p-3.5 border-t border-rule bg-white font-mono text-[11px] uppercase tracking-[0.14em] text-ocean font-semibold">
+              <div className="p-3.5 border-t border-rule bg-surface font-mono text-[11px] uppercase tracking-[0.14em] text-ocean font-semibold">
                 ESG-ALIGNED COLLABORATION // CSR • CSO • VOLUNTEERS • INTERNS
               </div>
             </TiltPicture>

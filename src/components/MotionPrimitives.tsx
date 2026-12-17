@@ -92,13 +92,12 @@ export const InteractiveCursorCanvas: React.FC = () => {
         <span className="absolute -bottom-1 -right-1 h-2 w-2 bg-ocean/70" />
       </motion.div>
 
-      {/* Counter-parallax architectural frame (lower-center/right) */}
+      {/* Counter-parallax architectural frame (far right) */}
       <motion.div
         style={{ x: shiftX2, y: shiftY2, rotate: rot1 }}
-        className="hidden md:block absolute bottom-6 right-[28%] h-28 w-28 border border-saffron/30"
+        className="hidden xl:block absolute bottom-4 right-[4%] h-20 w-20 border border-saffron/25 opacity-50"
       >
         <div className="absolute inset-3 border border-ocean/20" />
-        <span className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 border border-emerald/50 bg-white" />
       </motion.div>
 
       {/* Subtle horizontal vector guide reacting to Y */}

@@ -45,7 +45,7 @@ export const ProgrammeDetailPage: React.FC = () => {
             </h1>
           </ClipReveal>
 
-          <div className="inline-flex items-center gap-2.5 border border-ocean/25 bg-white px-4 py-2 font-mono text-xs text-ink">
+          <div className="inline-flex items-center gap-2.5 border border-ocean/25 bg-surface px-4 py-2 font-mono text-xs text-ink">
             <Target className="h-4 w-4 text-saffron" />
             <span>
               STRATEGIC GOAL:{' '}

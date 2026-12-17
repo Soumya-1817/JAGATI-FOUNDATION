@@ -44,7 +44,7 @@ export const ProgrammesPage: React.FC = () => {
               className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
                 selectedCode === 'ALL'
                   ? 'bg-saffron border-saffron text-white'
-                  : 'border-rule bg-white text-ink hover:border-ocean'
+                  : 'border-rule bg-surface text-ink hover:border-ocean'
               }`}
             >
               ALL (07)
@@ -57,7 +57,7 @@ export const ProgrammesPage: React.FC = () => {
                 className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
                   selectedCode === p.code
                     ? 'bg-ocean border-ocean text-white'
-                    : 'border-rule bg-white text-ink hover:border-ocean'
+                    : 'border-rule bg-surface text-ink hover:border-ocean'
                 }`}
               >
                 {p.code}

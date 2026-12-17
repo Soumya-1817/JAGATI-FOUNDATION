@@ -204,7 +204,7 @@ export const DonatePage: React.FC = () => {
                         href={receiptMailHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="border border-ocean bg-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors"
+                        className="border border-ocean bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors"
                       >
                         Open Email App
                       </a>

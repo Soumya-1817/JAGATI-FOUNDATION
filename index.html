@@ -11,8 +11,19 @@
     <link
       rel="icon"
       type="image/jpeg"
-      href="%BASE_URL%images/brand/jagati-logo.jpg"
+      href="%BASE_URL%images/brand/jagati-favicon.jpg"
     />
+    <link
+      rel="apple-touch-icon"
+      href="%BASE_URL%images/brand/jagati-favicon.jpg"
+    />
+    <script>
+      try {
+        if (localStorage.getItem("jagati-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

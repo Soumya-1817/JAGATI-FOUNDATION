@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { BRAND, PROGRAMMES } from '../data/siteData';
 import { EXPO_OUT } from './motionConfig';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavDropdownItem {
   label: string;
@@ -89,34 +90,34 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Main navigation bar - full viewport width */}
-      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex items-center justify-between h-[76px] bg-white">
+      <div className="w-full px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-14 flex items-center justify-between gap-2 h-[76px] bg-surface transition-colors">
         {/* Brand Lockup */}
         <Link
           to="/"
-          className="flex items-center gap-3 group focus:outline-none shrink-0"
+          className="flex items-center gap-2.5 2xl:gap-3 group focus:outline-none shrink-0"
         >
-          <div className="relative h-12 w-[92px] sm:w-[100px] overflow-hidden border border-rule bg-white p-0.5 transition-colors group-hover:border-ocean shrink-0">
+          <div className="relative h-11 2xl:h-12 w-[80px] sm:w-[88px] xl:w-[88px] 2xl:w-[100px] overflow-hidden border border-rule bg-white p-0.5 transition-colors group-hover:border-ocean shrink-0">
             <img
               src={BRAND.logoUrl}
               alt="JAGATI Foundation"
               className="h-full w-full object-contain"
             />
           </div>
-          <div className="hidden sm:flex flex-col leading-none whitespace-nowrap">
-            <span className="font-display text-sm xl:text-base font-bold tracking-[0.05em] uppercase text-ink">
+          <div className="hidden sm:flex lg:hidden xl:flex flex-col leading-none whitespace-nowrap">
+            <span className="font-display text-sm 2xl:text-base font-bold tracking-[0.04em] 2xl:tracking-[0.05em] uppercase text-ink">
               JAGATI Foundation
             </span>
-            <span className="font-mono text-[9.5px] xl:text-[10px] tracking-[0.05em] text-ocean mt-1 font-medium">
+            <span className="font-mono text-[9px] 2xl:text-[10px] tracking-[0.03em] 2xl:tracking-[0.05em] text-ocean mt-1 font-medium">
               {BRAND.tagline}
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 whitespace-nowrap">
+        <nav className="hidden lg:flex items-center gap-0.5 2xl:gap-1 whitespace-nowrap">
           <Link
             to="/"
-            className={`relative px-2.5 xl:px-3.5 py-2 font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+            className={`relative px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
               isActive('/') ? 'text-emerald' : 'text-ink hover:text-emerald'
             }`}
           >
@@ -124,7 +125,7 @@ export const Navbar: React.FC = () => {
             {isActive('/') && (
               <motion.span
                 layoutId="nav-active-bar"
-                className="absolute bottom-0 left-2.5 xl:left-3.5 right-2.5 xl:right-3.5 h-[2px] bg-saffron"
+                className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
               />
             )}
           </Link>
@@ -136,7 +137,7 @@ export const Navbar: React.FC = () => {
           >
             <Link
               to="/who-we-are"
-              className={`relative flex items-center gap-1 px-2.5 xl:px-3.5 py-2 font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+              className={`relative flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
                 isActive('/who-we-are') ? 'text-emerald' : 'text-ink hover:text-emerald'
               }`}
             >
@@ -149,7 +150,7 @@ export const Navbar: React.FC = () => {
               {isActive('/who-we-are') && (
                 <motion.span
                   layoutId="nav-active-bar"
-                  className="absolute bottom-0 left-2.5 xl:left-3.5 right-2.5 xl:right-3.5 h-[2px] bg-saffron"
+                  className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
                 />
               )}
             </Link>
@@ -162,7 +163,7 @@ export const Navbar: React.FC = () => {
           >
             <Link
               to="/programmes"
-              className={`relative flex items-center gap-1 px-2.5 xl:px-3.5 py-2 font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+              className={`relative flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
                 isActive('/programmes') ? 'text-emerald' : 'text-ink hover:text-emerald'
               }`}
             >
@@ -175,7 +176,7 @@ export const Navbar: React.FC = () => {
               {isActive('/programmes') && (
                 <motion.span
                   layoutId="nav-active-bar"
-                  className="absolute bottom-0 left-2.5 xl:left-3.5 right-2.5 xl:right-3.5 h-[2px] bg-saffron"
+                  className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
                 />
               )}
             </Link>
@@ -184,7 +185,7 @@ export const Navbar: React.FC = () => {
           <Link
             to="/news-room"
             onMouseEnter={() => setOpenMenu(null)}
-            className={`relative px-2.5 xl:px-3.5 py-2 font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+            className={`relative px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
               isActive('/news-room') ? 'text-emerald' : 'text-ink hover:text-emerald'
             }`}
           >
@@ -192,7 +193,7 @@ export const Navbar: React.FC = () => {
             {isActive('/news-room') && (
               <motion.span
                 layoutId="nav-active-bar"
-                className="absolute bottom-0 left-2.5 xl:left-3.5 right-2.5 xl:right-3.5 h-[2px] bg-saffron"
+                className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
               />
             )}
           </Link>
@@ -204,7 +205,7 @@ export const Navbar: React.FC = () => {
           >
             <Link
               to="/work-with-us"
-              className={`relative flex items-center gap-1 px-2.5 xl:px-3.5 py-2 font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+              className={`relative flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
                 isActive('/work-with-us') ? 'text-emerald' : 'text-ink hover:text-emerald'
               }`}
             >
@@ -217,7 +218,7 @@ export const Navbar: React.FC = () => {
               {isActive('/work-with-us') && (
                 <motion.span
                   layoutId="nav-active-bar"
-                  className="absolute bottom-0 left-2.5 xl:left-3.5 right-2.5 xl:right-3.5 h-[2px] bg-saffron"
+                  className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
                 />
               )}
             </Link>
@@ -226,7 +227,7 @@ export const Navbar: React.FC = () => {
           <Link
             to="/contact"
             onMouseEnter={() => setOpenMenu(null)}
-            className={`relative px-2.5 xl:px-3.5 py-2 font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+            className={`relative px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
               isActive('/contact') ? 'text-emerald' : 'text-ink hover:text-emerald'
             }`}
           >
@@ -234,17 +235,19 @@ export const Navbar: React.FC = () => {
             {isActive('/contact') && (
               <motion.span
                 layoutId="nav-active-bar"
-                className="absolute bottom-0 left-2.5 xl:left-3.5 right-2.5 xl:right-3.5 h-[2px] bg-saffron"
+                className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
               />
             )}
           </Link>
         </nav>
 
-        {/* Primary CTA + Mobile Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Primary CTA + Theme Toggle + Mobile Trigger */}
+        <div className="flex items-center gap-2 sm:gap-2.5 2xl:gap-3 shrink-0">
+          <ThemeToggle />
+
           <Link
             to="/donate"
-            className="group relative inline-flex items-center gap-2 bg-saffron px-4 sm:px-5 py-2.5 font-display text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
+            className="group relative inline-flex items-center gap-1.5 2xl:gap-2 bg-saffron px-3.5 sm:px-4 2xl:px-5 py-2.5 font-display text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.12em] whitespace-nowrap text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
           >
             <span>Donate Us</span>
             <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

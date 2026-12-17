@@ -66,7 +66,7 @@ export const WhoWeArePage: React.FC = () => {
               <a
                 key={item.href}
                 href={item.href}
-                className="border border-rule bg-white px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-medium hover:border-ocean hover:bg-ocean hover:text-white transition-colors"
+                className="border border-rule bg-surface px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-medium hover:border-ocean hover:bg-ocean hover:text-white transition-colors"
               >
                 {item.label}
               </a>
