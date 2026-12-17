@@ -35,7 +35,8 @@ export async function fetchPublishedNewsArticles(): Promise<NewsArticle[]> {
       .from('news_articles')
       .select('*')
       .eq('is_published', true)
-      .order('published_date', { ascending: false });
+      .order('published_date', { ascending: false })
+      .order('created_at', { ascending: false });
 
     if (error || !data) return [];
 

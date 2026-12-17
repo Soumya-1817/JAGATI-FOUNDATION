@@ -386,7 +386,82 @@ export const HomePage: React.FC = () => {
       <KineticMarquee items={MARQUEE_ITEMS} dark={false} />
       <HorizontalWovenBorder variant="pasapalli" />
 
-      {/* 3. INSTITUTIONAL CHARTER & METRICS — CRISP WHITE & CANVAS */}
+      {/* 3. LATEST NEWS & FIELD DISPATCHES (TOP SECTION — NEWEST FIRST) */}
+      <section className="py-14 sm:py-20 bg-surface border-b border-rule">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="space-y-3">
+              <SectionTag index="LATEST NEWS" label="OUR NEWS ROOM" />
+              <ClipReveal>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
+                  Latest News & Field Dispatches
+                </h2>
+              </ClipReveal>
+            </div>
+            <Link
+              to="/news-room"
+              className="inline-flex items-center gap-2 border border-ocean px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors self-start md:self-auto"
+            >
+              <span>All Dispatches</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[...cmsNews, ...NEWS_ARTICLES].slice(0, 3).map((article, idx) => (
+              <motion.div
+                key={article.slug}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: EXPO_OUT }}
+              >
+                <SharpFrame className="h-full flex flex-col">
+                  <TiltPicture className="relative h-52 overflow-hidden border-b border-rule bg-surface">
+                    {article.images[0] ? (
+                      <img
+                        src={article.images[0]}
+                        alt={article.title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="h-full w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+                        JAGATI Dispatch
+                      </div>
+                    )}
+                    <span className="absolute top-3 left-3 bg-ocean px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">
+                      {article.category}
+                    </span>
+                  </TiltPicture>
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ocean font-semibold">
+                        {article.date} // {article.location}
+                      </div>
+                      <h3 className="mt-2.5 font-display text-lg sm:text-xl font-bold text-ink leading-snug">
+                        {article.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                        {article.excerpt}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/news-room?article=${article.slug}`}
+                      className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] text-emerald group-hover:text-saffron transition-colors"
+                    >
+                      <span>Read Full Dispatch</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </SharpFrame>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. INSTITUTIONAL CHARTER & METRICS — CRISP WHITE & CANVAS */}
       <section className="py-16 sm:py-24 bg-canvas">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -929,81 +1004,6 @@ export const HomePage: React.FC = () => {
       </section>
 
       <HorizontalWovenBorder variant="diamond" />
-
-      {/* 6. FIELD DISPATCHES — OUR NEWS ROOM */}
-      <section className="py-16 sm:py-24 bg-surface">
-        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="space-y-3">
-              <SectionTag index="DISPATCHES" label="OUR NEWS ROOM" />
-              <ClipReveal>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
-                  Field Dispatches & Institutional Updates
-                </h2>
-              </ClipReveal>
-            </div>
-            <Link
-              to="/news-room"
-              className="inline-flex items-center gap-2 border border-ocean px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors self-start md:self-auto"
-            >
-              <span>All Dispatches</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[...cmsNews, ...NEWS_ARTICLES].slice(0, 3).map((article, idx) => (
-              <motion.div
-                key={article.slug}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -4 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: EXPO_OUT }}
-              >
-                <SharpFrame className="h-full flex flex-col">
-                  <TiltPicture className="relative h-52 overflow-hidden border-b border-rule bg-surface">
-                    {article.images[0] ? (
-                      <img
-                        src={article.images[0]}
-                        alt={article.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="h-full w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-                        JAGATI Dispatch
-                      </div>
-                    )}
-                    <span className="absolute top-3 left-3 bg-ocean px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">
-                      {article.category}
-                    </span>
-                  </TiltPicture>
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ocean font-semibold">
-                        {article.date} // {article.location}
-                      </div>
-                      <h3 className="mt-2.5 font-display text-lg sm:text-xl font-bold text-ink leading-snug">
-                        {article.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                        {article.excerpt}
-                      </p>
-                    </div>
-                    <Link
-                      to={`/news-room?article=${article.slug}`}
-                      className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] text-emerald group-hover:text-saffron transition-colors"
-                    >
-                      <span>Read Full Dispatch</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </SharpFrame>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {cmsGallery.length > 0 && (
         <section className="py-14 sm:py-20 bg-canvas border-t border-rule">
