@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Layers } from 'lucide-react';
-import { PROGRAMMES } from '../data/siteData';
+import { PROGRAMMES, type ProgrammeItem } from '../data/siteData';
+import { fetchPublishedCustomProgrammes } from '../lib/cms';
 import {
   ClipReveal,
   InteractiveCursorCanvas,
@@ -14,11 +15,24 @@ import { EXPO_OUT } from '../components/motionConfig';
 
 export const ProgrammesPage: React.FC = () => {
   const [selectedCode, setSelectedCode] = useState<string>('ALL');
+  const [customProgs, setCustomProgs] = useState<ProgrammeItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void fetchPublishedCustomProgrammes().then((items) => {
+      if (active) setCustomProgs(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allProgrammes = [...PROGRAMMES, ...customProgs];
 
   const filtered =
     selectedCode === 'ALL'
-      ? PROGRAMMES
-      : PROGRAMMES.filter((p) => p.code === selectedCode);
+      ? allProgrammes
+      : allProgrammes.filter((p) => p.code === selectedCode);
 
   return (
     <div className="bg-canvas">
@@ -47,9 +61,9 @@ export const ProgrammesPage: React.FC = () => {
                   : 'border-rule bg-surface text-ink hover:border-ocean'
               }`}
             >
-              ALL (07)
+              ALL ({String(allProgrammes.length).padStart(2, '0')})
             </button>
-            {PROGRAMMES.map((p) => (
+            {allProgrammes.map((p) => (
               <button
                 key={p.code}
                 type="button"
@@ -129,13 +143,23 @@ export const ProgrammesPage: React.FC = () => {
                     </div>
 
                     <div className="pt-4 border-t border-rule flex items-center justify-between">
-                      <Link
-                        to={`/programmes/${prog.slug}`}
-                        className="group/btn inline-flex items-center gap-2.5 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors"
-                      >
-                        <span>Explore All {prog.components.length} Components</span>
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                      </Link>
+                      {prog.slug.startsWith('custom-') ? (
+                        <Link
+                          to="/contact"
+                          className="group/btn inline-flex items-center gap-2.5 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors"
+                        >
+                          <span>Inquire About This Initiative</span>
+                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                        </Link>
+                      ) : (
+                        <Link
+                          to={`/programmes/${prog.slug}`}
+                          className="group/btn inline-flex items-center gap-2.5 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors"
+                        >
+                          <span>Explore All {prog.components.length} Components</span>
+                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                        </Link>
+                      )}
                       <Link
                         to="/work-with-us"
                         className="font-mono text-xs uppercase tracking-[0.12em] text-emerald hover:text-saffron"

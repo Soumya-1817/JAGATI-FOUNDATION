@@ -1,0 +1,8 @@
+[functions.donor-otp]
+verify_jwt = false
+
+[functions.submit-donation]
+verify_jwt = false
+
+[functions.send-donation-receipt]
+verify_jwt = false

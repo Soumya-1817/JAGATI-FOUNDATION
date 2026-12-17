@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BRAND } from '../data/siteData';
+import { fetchLegalDocument, type LegalDocRecord } from '../lib/cms';
 import {
   ClipReveal,
   InteractiveCursorCanvas,
@@ -12,6 +13,21 @@ interface LegalPageProps {
 
 export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
   const isPrivacy = mode === 'privacy';
+  const [cmsDoc, setCmsDoc] = useState<LegalDocRecord | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const slug = isPrivacy ? 'privacy-policy' : 'terms-and-conditions';
+    void fetchLegalDocument(slug).then((doc) => {
+      if (active) setCmsDoc(doc);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isPrivacy]);
+
+  const pageTitle =
+    cmsDoc?.title || (isPrivacy ? 'Privacy Policy' : 'Terms and Conditions');
 
   return (
     <div className="bg-canvas">
@@ -24,16 +40,37 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
           />
           <ClipReveal>
             <h1 className="font-display text-3xl sm:text-5xl font-bold uppercase text-ink">
-              {isPrivacy ? 'Privacy Policy' : 'Terms and Conditions'}
+              {pageTitle}
             </h1>
           </ClipReveal>
+          {cmsDoc?.effective_date && (
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+              Effective: {cmsDoc.effective_date}
+            </p>
+          )}
         </div>
       </section>
 
       <section className="py-14 sm:py-16">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 max-w-5xl">
           <div className="border border-rule bg-surface p-6 sm:p-10 space-y-6 text-sm sm:text-base text-ink-muted leading-relaxed">
-            {isPrivacy ? (
+            {cmsDoc && cmsDoc.sections.length > 0 ? (
+              <>
+                {cmsDoc.subtitle && (
+                  <p className="text-ink font-medium">{cmsDoc.subtitle}</p>
+                )}
+                {cmsDoc.sections.map((sec, idx) => (
+                  <div key={idx} className="space-y-2">
+                    {sec.heading && (
+                      <h2 className="font-display text-xl font-bold text-ink pt-2">
+                        {sec.heading}
+                      </h2>
+                    )}
+                    <p className="whitespace-pre-line">{sec.body}</p>
+                  </div>
+                ))}
+              </>
+            ) : isPrivacy ? (
               <>
                 <p>
                   JAGATI Foundation website is owned by JAGATI Foundation, which is a data controller of your personal data. We take care of your personal data and undertake to guarantee its confidentiality and security.

@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Calendar, MapPin, X } from 'lucide-react';
 import { NEWS_ARTICLES, type NewsArticle } from '../data/siteData';
+import { fetchPublishedNewsArticles } from '../lib/cms';
 import {
   ClipReveal,
   InteractiveCursorCanvas,
@@ -14,9 +15,22 @@ import { EXPO_OUT } from '../components/motionConfig';
 
 export const NewsRoomPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [cmsArticles, setCmsArticles] = useState<NewsArticle[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void fetchPublishedNewsArticles().then((items) => {
+      if (active) setCmsArticles(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allArticles = [...cmsArticles, ...NEWS_ARTICLES];
   const slug = searchParams.get('article');
   const activeArticle = slug
-    ? NEWS_ARTICLES.find((a) => a.slug === slug) ?? null
+    ? allArticles.find((a) => a.slug === slug) ?? null
     : null;
 
   const openArticle = (article: NewsArticle) => {
@@ -48,7 +62,7 @@ export const NewsRoomPage: React.FC = () => {
       {/* Articles Feed */}
       <section className="py-16 sm:py-20 bg-canvas">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
-          {NEWS_ARTICLES.map((article, idx) => (
+          {allArticles.map((article, idx) => (
             <motion.div
               key={article.slug}
               initial={{ opacity: 0, y: 18 }}
@@ -57,12 +71,18 @@ export const NewsRoomPage: React.FC = () => {
             >
               <SharpFrame className="overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
-                  <TiltPicture className="lg:col-span-5 relative min-h-[260px] border-b lg:border-b-0 lg:border-r border-rule overflow-hidden">
-                    <img
-                      src={article.images[0]}
-                      alt={article.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                  <TiltPicture className="lg:col-span-5 relative min-h-[260px] border-b lg:border-b-0 lg:border-r border-rule overflow-hidden bg-surface">
+                    {article.images[0] ? (
+                      <img
+                        src={article.images[0]}
+                        alt={article.title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="h-full min-h-[260px] w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+                        JAGATI Field Update
+                      </div>
+                    )}
                     <span className="absolute top-4 left-4 bg-obsidian px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-saffron">
                       {article.category}
                     </span>
@@ -105,13 +125,13 @@ export const NewsRoomPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openArticle(article)}
-                        className="inline-flex items-center gap-2 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors cursor-pointer"
                       >
                         <span>Read Full Story</span>
                         <ArrowUpRight className="h-4 w-4" />
                       </button>
                       <span className="font-mono text-[11px] text-ink-muted">
-                        {article.images.length} Field Photo{article.images.length > 1 ? 's' : ''}
+                        {article.images.length} Field Photo{article.images.length === 1 ? '' : 's'}
                       </span>
                     </div>
                   </div>
@@ -140,7 +160,7 @@ export const NewsRoomPage: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-3xl w-full max-h-[88vh] overflow-y-auto border border-obsidian bg-surface shadow-2xl"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-obsidian text-canvas px-6 py-4">
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-obsidian text-white px-6 py-4">
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-saffron">
                   {activeArticle.category} // {activeArticle.date}
                 </span>

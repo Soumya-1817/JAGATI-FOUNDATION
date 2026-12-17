@@ -25,7 +25,13 @@ import {
   OBJECTIVES,
   PROGRAMMES,
   WORK_WITH_US,
+  type NewsArticle,
 } from '../data/siteData';
+import {
+  fetchPublishedGalleryPhotos,
+  fetchPublishedNewsArticles,
+  type GalleryPhotoRecord,
+} from '../lib/cms';
 import {
   AnimatedCounter,
   ArchitecturalRule,
@@ -76,7 +82,22 @@ export const HomePage: React.FC = () => {
   const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
   const [activeObj, setActiveObj] = useState<number>(0);
   const [mobileOpenObj, setMobileOpenObj] = useState<number | null>(0);
+  const [cmsNews, setCmsNews] = useState<NewsArticle[]>([]);
+  const [cmsGallery, setCmsGallery] = useState<GalleryPhotoRecord[]>([]);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetchPublishedNewsArticles().then((items) => {
+      if (active) setCmsNews(items);
+    });
+    void fetchPublishedGalleryPhotos().then((photos) => {
+      if (active) setCmsGallery(photos);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const goToNextSlide = () => {
     setSlideDirection(1);
@@ -931,7 +952,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {NEWS_ARTICLES.map((article, idx) => (
+            {[...cmsNews, ...NEWS_ARTICLES].slice(0, 3).map((article, idx) => (
               <motion.div
                 key={article.slug}
                 initial={{ opacity: 0, y: 16 }}
@@ -941,12 +962,18 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: EXPO_OUT }}
               >
                 <SharpFrame className="h-full flex flex-col">
-                  <TiltPicture className="relative h-52 overflow-hidden border-b border-rule">
-                    <img
-                      src={article.images[0]}
-                      alt={article.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                  <TiltPicture className="relative h-52 overflow-hidden border-b border-rule bg-surface">
+                    {article.images[0] ? (
+                      <img
+                        src={article.images[0]}
+                        alt={article.title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="h-full w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+                        JAGATI Dispatch
+                      </div>
+                    )}
                     <span className="absolute top-3 left-3 bg-ocean px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">
                       {article.category}
                     </span>
@@ -977,6 +1004,42 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {cmsGallery.length > 0 && (
+        <section className="py-14 sm:py-20 bg-canvas border-t border-rule">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
+            <div className="space-y-3">
+              <SectionTag index="GALLERY" label="RECENT FIELD ARCHIVE" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-ink">
+                Latest Field Highlights
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {cmsGallery.slice(0, 6).map((photo) => (
+                <SharpFrame key={photo.id} className="overflow-hidden">
+                  <TiltPicture className="h-56 overflow-hidden border-b border-rule">
+                    <img
+                      src={photo.image_url}
+                      alt={photo.caption}
+                      className="h-full w-full object-cover"
+                    />
+                  </TiltPicture>
+                  <div className="p-4 space-y-1">
+                    {photo.location && (
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-saffron font-semibold">
+                        {photo.location}
+                      </div>
+                    )}
+                    <div className="text-sm font-medium text-ink">
+                      {photo.caption}
+                    </div>
+                  </div>
+                </SharpFrame>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

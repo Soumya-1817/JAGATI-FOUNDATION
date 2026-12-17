@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { BRAND } from '../data/siteData';
+import { fetchSiteBlock, type SiteContactOverrides } from '../lib/cms';
 import {
   ClipReveal,
   InteractiveCursorCanvas,
@@ -10,6 +11,24 @@ import {
 import { InquiryForm } from '../components/InquiryForm';
 
 export const ContactPage: React.FC = () => {
+  const [overrides, setOverrides] = useState<SiteContactOverrides | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetchSiteBlock<SiteContactOverrides>('contact_info').then((data) => {
+      if (active && data) setOverrides(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const contactEmail = overrides?.email || BRAND.email;
+  const contactPhone = overrides?.phone || BRAND.phone;
+  const contactAddress =
+    overrides?.address && overrides.address.length > 0
+      ? overrides.address
+      : BRAND.address;
   return (
     <div className="bg-canvas">
       {/* Header */}
@@ -41,7 +60,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-3.5">
                   <MapPin className="h-5 w-5 text-emerald shrink-0 mt-0.5" />
                   <div className="text-sm sm:text-base text-ink space-y-0.5">
-                    {BRAND.address.map((line) => (
+                    {contactAddress.map((line) => (
                       <div key={line} className="font-medium">
                         {line}
                       </div>
@@ -56,10 +75,10 @@ export const ContactPage: React.FC = () => {
                       EMAIL
                     </div>
                     <a
-                      href={`mailto:${BRAND.email}`}
+                      href={`mailto:${contactEmail}`}
                       className="text-sm sm:text-base font-semibold text-ink hover:text-saffron"
                     >
-                      {BRAND.email}
+                      {contactEmail}
                     </a>
                   </div>
                 </div>
@@ -71,10 +90,10 @@ export const ContactPage: React.FC = () => {
                       PHONE / HELPLINE
                     </div>
                     <a
-                      href={`tel:${BRAND.phone.replace(/\s+/g, '')}`}
+                      href={`tel:${contactPhone.replace(/\s+/g, '')}`}
                       className="text-sm sm:text-base font-semibold text-ink hover:text-saffron"
                     >
-                      {BRAND.phone}
+                      {contactPhone}
                     </a>
                   </div>
                 </div>
