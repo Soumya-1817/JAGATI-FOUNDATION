@@ -68,11 +68,11 @@
     #ffffff;
 }
 
-/* Dark theme overrides */
+/* Dark theme overrides (Matte Charcoal Black) */
 html.dark {
   color-scheme: dark;
-  --color-canvas: #07100d;
-  --color-surface: #0d1a15;
+  --color-canvas: #09090b;
+  --color-surface: #121215;
   --color-obsidian: #0e4d35;
   --color-obsidian-soft: #146345;
   --color-ocean: #0b4f7a;
@@ -81,24 +81,23 @@ html.dark {
   --color-emerald-bright: #1c8c62;
   --color-saffron: #f0762b;
   --color-teal: #1778a8;
-  --color-ink: #f1f5f3;
-  --color-ink-muted: #b6c7bf;
-  --color-rule: #1e332a;
+  --color-ink: #fafafa;
+  --color-ink-muted: #b4b8c0;
+  --color-rule: #242429;
 }
 
 html.dark .bg-hero-luminous {
   background:
-    radial-gradient(circle at 86% 22%, rgba(17, 100, 153, 0.16) 0%, transparent 48%),
-    radial-gradient(circle at 12% 85%, rgba(224, 100, 25, 0.12) 0%, transparent 46%),
-    radial-gradient(circle at 52% 8%, rgba(23, 120, 83, 0.14) 0%, transparent 50%),
-    #091410;
+    radial-gradient(circle at 86% 22%, rgba(94, 184, 242, 0.08) 0%, transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(224, 100, 25, 0.07) 0%, transparent 44%),
+    #09090b;
 }
 
 html.dark .bg-header-luminous {
   background:
-    radial-gradient(circle at 90% 15%, rgba(17, 100, 153, 0.14) 0%, transparent 46%),
-    radial-gradient(circle at 8% 85%, rgba(23, 120, 83, 0.12) 0%, transparent 46%),
-    #0b1612;
+    radial-gradient(circle at 90% 15%, rgba(94, 184, 242, 0.06) 0%, transparent 44%),
+    radial-gradient(circle at 8% 85%, rgba(224, 100, 25, 0.05) 0%, transparent 44%),
+    #0e0e11;
 }
 
 /* Luminous accent legibility on dark surfaces (zero-specificity :where so hover utilities override cleanly) */

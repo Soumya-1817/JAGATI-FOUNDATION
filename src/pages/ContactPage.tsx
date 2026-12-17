@@ -108,7 +108,7 @@ export const ContactPage: React.FC = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
-              <div className="p-6 space-y-4 bg-ocean text-white">
+              <div className="p-6 space-y-4 bg-ocean dark:bg-[#14171d] dark:border-t dark:border-t-[#263241] text-white transition-colors">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-saffron font-semibold">
                     {BRAND.coordinatesLabel}

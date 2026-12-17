@@ -167,7 +167,7 @@ export const Footer: React.FC = () => {
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-saffron font-semibold">
             CONTACT & DIRECTIONS
           </div>
-          <div className="border border-ocean bg-ocean text-white overflow-hidden">
+          <div className="border border-ocean dark:border-[#242933] border-t-4 dark:border-t-ocean bg-ocean dark:bg-[#14171d] text-white overflow-hidden transition-colors">
             {/* Live Google Map Preview of 20°18'14.5"N 85°50'50.5"E */}
             <div className="h-36 w-full bg-white border-b border-white/20">
               <iframe
