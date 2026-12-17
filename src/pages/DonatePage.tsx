@@ -14,7 +14,7 @@ import {
   Send,
 } from 'lucide-react';
 import { BRAND, DONATE_DATA } from '../data/siteData';
-import { supabase } from '../lib/supabase';
+import { extractEdgeError, supabase } from '../lib/supabase';
 import {
   ClipReveal,
   InteractiveCursorCanvas,
@@ -139,11 +139,12 @@ export const DonatePage: React.FC = () => {
       });
 
       if (error || !data?.ok) {
-        setOtpError(
-          data?.error ||
-            error?.message ||
-            'Unable to send verification code right now. Please try again.'
+        const msg = await extractEdgeError(
+          error,
+          data,
+          'Unable to send verification code right now. Please try again.'
         );
+        setOtpError(msg);
         return;
       }
 
@@ -184,7 +185,8 @@ export const DonatePage: React.FC = () => {
       });
 
       if (error || !data?.ok) {
-        setOtpError(data?.error || error?.message || 'Invalid verification code.');
+        const msg = await extractEdgeError(error, data, 'Invalid verification code.');
+        setOtpError(msg);
         return;
       }
 
@@ -279,11 +281,12 @@ export const DonatePage: React.FC = () => {
       });
 
       if (error || !data?.ok) {
-        setSubmitError(
-          data?.error ||
-            error?.message ||
-            'Could not submit your contribution details. Please verify your inputs and retry.'
+        const msg = await extractEdgeError(
+          error,
+          data,
+          'Could not submit your contribution details. Please verify your inputs and retry.'
         );
+        setSubmitError(msg);
         return;
       }
 
