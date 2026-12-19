@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Handshake } from 'lucide-react';
@@ -10,11 +10,14 @@ import {
   SharpFrame,
   TiltPicture,
 } from '../components/MotionPrimitives';
+import { PhotoLightboxModal, type LightboxPhoto } from '../components/MediaModals';
+import { TribalDivider } from '../components/HeritageBorders';
 import { EXPO_OUT } from '../components/motionConfig';
 import { InquiryForm } from '../components/InquiryForm';
 
 export const WorkWithUsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
   const trackParam = searchParams.get('track') || 'partnership';
   const activeTrackId = WORK_WITH_US.tracks.some((t) => t.id === trackParam)
     ? trackParam
@@ -33,7 +36,7 @@ export const WorkWithUsPage: React.FC = () => {
   return (
     <div className="bg-canvas">
       {/* Banner */}
-      <section className="relative overflow-hidden bg-header-luminous text-ink border-b border-rule py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-header-luminous text-ink py-14 sm:py-20">
         <InteractiveCursorCanvas />
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-6">
@@ -49,11 +52,25 @@ export const WorkWithUsPage: React.FC = () => {
           </div>
           <div className="lg:col-span-5">
             <TiltPicture className="border border-rule bg-surface overflow-hidden border-t-4 border-t-saffron">
-              <img
-                src={WORK_WITH_US.image}
-                alt="Collaborate with JAGATI Foundation"
-                className="h-64 sm:h-72 w-full object-cover"
-              />
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxPhoto({
+                    imageUrl: WORK_WITH_US.image,
+                    caption: 'Collaborate with JAGATI Foundation',
+                    location: 'ESG-Aligned Partnerships & Fieldwork',
+                    tag: 'WORK WITH US',
+                  })
+                }
+                aria-label="View Collaboration photo"
+                className="block h-64 sm:h-72 w-full cursor-zoom-in text-left"
+              >
+                <img
+                  src={WORK_WITH_US.image}
+                  alt="Collaborate with JAGATI Foundation"
+                  className="h-full w-full object-cover"
+                />
+              </button>
               <div className="p-3.5 border-t border-rule bg-surface font-mono text-[11px] uppercase tracking-[0.14em] text-ocean font-semibold">
                 ESG-ALIGNED COLLABORATION // CSR • CSO • VOLUNTEERS • INTERNS
               </div>
@@ -62,8 +79,10 @@ export const WorkWithUsPage: React.FC = () => {
         </div>
       </section>
 
+      <TribalDivider variant="checks" />
+
       {/* Interactive Collaboration Tracks */}
-      <section className="py-16 sm:py-20 bg-surface border-b border-rule">
+      <section className="py-16 sm:py-20 bg-surface">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-10">
           <div className="space-y-3">
             <SectionTag index="PARTNERSHIPS" label="ENGAGEMENT PATHWAYS" />
@@ -85,19 +104,19 @@ export const WorkWithUsPage: React.FC = () => {
                   }}
                   className={`relative p-5 text-left border-b md:border-b-0 md:border-r last:border-r-0 border-rule transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-obsidian text-canvas'
+                      ? 'bg-obsidian text-white'
                       : 'hover:bg-surface text-ink'
                   }`}
                 >
+                  <div className="font-display text-lg font-bold">
+                    {track.title}
+                  </div>
                   <div
-                    className={`font-mono text-[11px] uppercase tracking-[0.16em] ${
-                      selected ? 'text-saffron' : 'text-ink-muted'
+                    className={`mt-1 text-xs ${
+                      selected ? 'text-white/80' : 'text-ink-muted'
                     }`}
                   >
-                    {track.code}
-                  </div>
-                  <div className="mt-1.5 font-display text-lg font-bold">
-                    {track.title}
+                    {track.subtitle}
                   </div>
                   {selected && (
                     <motion.div
@@ -123,8 +142,8 @@ export const WorkWithUsPage: React.FC = () => {
                 >
                   <SharpFrame className="p-6 sm:p-8 space-y-6">
                     <div className="flex items-center justify-between border-b border-rule pb-4">
-                      <span className="font-mono text-xs uppercase tracking-[0.16em] text-saffron font-medium">
-                        {activeTrack.code} // {activeTrack.subtitle}
+                      <span className="font-mono text-xs uppercase tracking-[0.16em] text-ocean font-medium">
+                        {activeTrack.subtitle}
                       </span>
                       <Handshake className="h-5 w-5 text-emerald" />
                     </div>
@@ -166,6 +185,11 @@ export const WorkWithUsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <PhotoLightboxModal
+        photo={lightboxPhoto}
+        onClose={() => setLightboxPhoto(null)}
+      />
     </div>
   );
 };

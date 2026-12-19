@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Calendar, MapPin, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Calendar, MapPin } from 'lucide-react';
 import { NEWS_ARTICLES, type NewsArticle } from '../data/siteData';
 import { fetchPublishedNewsArticles } from '../lib/cms';
 import {
@@ -11,11 +11,18 @@ import {
   SharpFrame,
   TiltPicture,
 } from '../components/MotionPrimitives';
+import {
+  NewsArticleModal,
+  PhotoLightboxModal,
+  type LightboxPhoto,
+} from '../components/MediaModals';
 import { EXPO_OUT } from '../components/motionConfig';
+import { TribalDivider } from '../components/HeritageBorders';
 
 export const NewsRoomPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [cmsArticles, setCmsArticles] = useState<NewsArticle[]>([]);
+  const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -44,20 +51,22 @@ export const NewsRoomPage: React.FC = () => {
   return (
     <div className="bg-canvas">
       {/* Header */}
-      <section className="relative overflow-hidden bg-header-luminous text-ink border-b border-rule py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-header-luminous text-ink py-14 sm:py-20">
         <InteractiveCursorCanvas />
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-6">
-          <SectionTag index="NEWS ROOM" label="FIELD DISPATCHES" />
+          <SectionTag index="UPDATES" label="NEWS & UPDATES" />
           <ClipReveal>
             <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.03em] text-ink max-w-4xl">
-              Field Dispatches & <span className="text-emerald">Statutory</span> <span className="text-saffron">Milestones</span>
+              Latest <span className="text-emerald">News</span> & <span className="text-saffron">Updates</span>
             </h1>
           </ClipReveal>
           <p className="max-w-3xl text-base sm:text-lg text-ink-muted leading-relaxed">
-            Stories from JAGATI Foundation’s grassroots programmes in Koraput and Gajapati alongside institutional announcements driving inclusive development across India.
+            Stories from JAGATI Foundation’s grassroots programmes across Odisha State and India alongside institutional updates driving inclusive development.
           </p>
         </div>
       </section>
+
+      <TribalDivider variant="diamonds" />
 
       {/* Articles Feed */}
       <section className="py-16 sm:py-20 bg-canvas">
@@ -73,17 +82,31 @@ export const NewsRoomPage: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <TiltPicture className="lg:col-span-5 relative min-h-[260px] border-b lg:border-b-0 lg:border-r border-rule overflow-hidden bg-surface">
                     {article.images[0] ? (
-                      <img
-                        src={article.images[0]}
-                        alt={article.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxPhoto({
+                            imageUrl: article.images[0],
+                            caption: article.title,
+                            location: article.location,
+                            tag: article.category.toUpperCase(),
+                          })
+                        }
+                        aria-label={`View photo for ${article.title}`}
+                        className="block h-full w-full min-h-[260px] cursor-zoom-in text-left"
+                      >
+                        <img
+                          src={article.images[0]}
+                          alt={article.title}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </button>
                     ) : (
                       <div className="h-full min-h-[260px] w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
                         JAGATI Field Update
                       </div>
                     )}
-                    <span className="absolute top-4 left-4 bg-obsidian px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-saffron">
+                    <span className="pointer-events-none absolute top-4 left-4 bg-white/95 border border-rule px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0f1714]">
                       {article.category}
                     </span>
                   </TiltPicture>
@@ -125,10 +148,9 @@ export const NewsRoomPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openArticle(article)}
-                        className="inline-flex items-center gap-2 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors cursor-pointer"
                       >
-                        <span>Read Full Story</span>
-                        <ArrowUpRight className="h-4 w-4" />
+                        Read Full Story
                       </button>
                       <span className="font-mono text-[11px] text-ink-muted">
                         {article.images.length} Field Photo{article.images.length === 1 ? '' : 's'}
@@ -142,98 +164,11 @@ export const NewsRoomPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Full Article Reader Modal */}
-      <AnimatePresence>
-        {activeArticle && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4"
-            onClick={closeArticle}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 24 }}
-              transition={{ duration: 0.3, ease: EXPO_OUT }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-3xl w-full max-h-[88vh] overflow-y-auto border border-obsidian bg-surface shadow-2xl"
-            >
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-obsidian text-white px-6 py-4">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-saffron">
-                  {activeArticle.category} // {activeArticle.date}
-                </span>
-                <button
-                  type="button"
-                  onClick={closeArticle}
-                  aria-label="Close dispatch"
-                  className="flex h-8 w-8 items-center justify-center border border-white/25 hover:bg-saffron hover:border-saffron transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="p-6 sm:p-8 space-y-6">
-                <div>
-                  <div className="font-mono text-xs text-emerald uppercase tracking-[0.12em]">
-                    {activeArticle.location}
-                  </div>
-                  <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink leading-tight">
-                    {activeArticle.title}
-                  </h2>
-                </div>
-
-                {/* Photo Gallery */}
-                <div
-                  className={`grid gap-4 ${
-                    activeArticle.images.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
-                  }`}
-                >
-                  {activeArticle.images.map((img, i) => (
-                    <div key={i} className="border border-rule overflow-hidden">
-                      <img
-                        src={img}
-                        alt={`${activeArticle.title} photo ${i + 1}`}
-                        className="w-full h-56 object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="space-y-4 text-base text-ink-muted leading-relaxed">
-                  {activeArticle.paragraphs.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
-
-                {activeArticle.quote && (
-                  <blockquote className="border-l-4 border-saffron bg-canvas p-4 font-display text-lg font-bold text-ink">
-                    “{activeArticle.quote}”
-                  </blockquote>
-                )}
-
-                <div className="pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-3">
-                  <Link
-                    to="/work-with-us"
-                    className="inline-flex items-center gap-2 bg-obsidian px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors"
-                  >
-                    <span>Support Similar Field Initiatives</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={closeArticle}
-                    className="border border-rule px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink hover:border-obsidian cursor-pointer"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <NewsArticleModal article={activeArticle} onClose={closeArticle} />
+      <PhotoLightboxModal
+        photo={lightboxPhoto}
+        onClose={() => setLightboxPhoto(null)}
+      />
     </div>
   );
 };

@@ -1,20 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Target } from 'lucide-react';
 import { PROGRAMMES } from '../data/siteData';
 import {
-  ArchitecturalRule,
   ClipReveal,
   InteractiveCursorCanvas,
   SectionTag,
   SharpFrame,
   TiltPicture,
 } from '../components/MotionPrimitives';
+import { PhotoLightboxModal, type LightboxPhoto } from '../components/MediaModals';
 import { EXPO_OUT } from '../components/motionConfig';
 
 export const ProgrammeDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
   const index = PROGRAMMES.findIndex((p) => p.slug === slug);
   const programme = index >= 0 ? PROGRAMMES[index] : PROGRAMMES[0];
   const prevProg = PROGRAMMES[(index - 1 + PROGRAMMES.length) % PROGRAMMES.length];
@@ -65,18 +66,31 @@ export const ProgrammeDetailPage: React.FC = () => {
             <p className="text-base sm:text-[17px] text-ink leading-[1.75]">
               {programme.overview}
             </p>
-            <ArchitecturalRule />
-            <p className="text-base text-ink-muted leading-relaxed">
+            <p className="pt-2 text-base text-ink-muted leading-relaxed">
               {programme.closingNote}
             </p>
           </div>
           <div className="lg:col-span-5">
             <TiltPicture className="border border-rule bg-surface overflow-hidden">
-              <img
-                src={programme.image}
-                alt={programme.fullTitle}
-                className="h-72 sm:h-80 w-full object-cover"
-              />
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxPhoto({
+                    imageUrl: programme.image,
+                    caption: `${programme.fullTitle} (${programme.code})`,
+                    location: `${programme.goalLabel} (${programme.goalAcronym})`,
+                    tag: `${programme.code} FIELD CONTEXT`,
+                  })
+                }
+                aria-label={`View photo for ${programme.fullTitle}`}
+                className="block h-72 sm:h-80 w-full cursor-zoom-in text-left"
+              >
+                <img
+                  src={programme.image}
+                  alt={programme.fullTitle}
+                  className="h-full w-full object-cover"
+                />
+              </button>
               <div className="p-4 border-t border-rule bg-canvas flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-medium">
                 <span>{programme.code} FIELD CONTEXT</span>
                 <span className="text-teal font-semibold">{programme.goalAcronym}</span>
@@ -140,8 +154,7 @@ export const ProgrammeDetailPage: React.FC = () => {
                 to="/work-with-us?track=partnership"
                 className="inline-flex items-center gap-2 bg-saffron px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-obsidian transition-colors"
               >
-                <span>CSR / Institutional Inquiry</span>
-                <ArrowUpRight className="h-4 w-4" />
+                CSR / Institutional Inquiry
               </Link>
               <Link
                 to="/donate"
@@ -163,7 +176,7 @@ export const ProgrammeDetailPage: React.FC = () => {
           >
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                ← PREVIOUS INITIATIVE
+                PREVIOUS INITIATIVE
               </div>
               <div className="mt-1 font-display text-lg font-bold text-ink group-hover:text-emerald">
                 {prevProg.code}: {prevProg.shortTitle}
@@ -178,7 +191,7 @@ export const ProgrammeDetailPage: React.FC = () => {
             <ArrowRight className="h-5 w-5 text-ink-muted group-hover:text-saffron" />
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                NEXT INITIATIVE →
+                NEXT INITIATIVE
               </div>
               <div className="mt-1 font-display text-lg font-bold text-ink group-hover:text-emerald">
                 {nextProg.code}: {nextProg.shortTitle}
@@ -187,6 +200,11 @@ export const ProgrammeDetailPage: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <PhotoLightboxModal
+        photo={lightboxPhoto}
+        onClose={() => setLightboxPhoto(null)}
+      />
     </div>
   );
 };

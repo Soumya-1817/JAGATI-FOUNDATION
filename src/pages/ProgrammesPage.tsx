@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { PROGRAMMES, type ProgrammeItem } from '../data/siteData';
 import { fetchPublishedCustomProgrammes } from '../lib/cms';
 import {
@@ -11,11 +11,14 @@ import {
   SharpFrame,
   TiltPicture,
 } from '../components/MotionPrimitives';
+import { PhotoLightboxModal, type LightboxPhoto } from '../components/MediaModals';
+import { TribalDivider } from '../components/HeritageBorders';
 import { EXPO_OUT } from '../components/motionConfig';
 
 export const ProgrammesPage: React.FC = () => {
   const [selectedCode, setSelectedCode] = useState<string>('ALL');
   const [customProgs, setCustomProgs] = useState<ProgrammeItem[]>([]);
+  const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -37,7 +40,7 @@ export const ProgrammesPage: React.FC = () => {
   return (
     <div className="bg-canvas">
       {/* Header */}
-      <section className="relative overflow-hidden bg-header-luminous text-ink border-b border-rule py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-header-luminous text-ink py-14 sm:py-20">
         <InteractiveCursorCanvas />
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-6">
           <SectionTag index="PROGRAMMES" label="SEVEN INITIATIVES" />
@@ -81,6 +84,8 @@ export const ProgrammesPage: React.FC = () => {
         </div>
       </section>
 
+      <TribalDivider variant="checks" />
+
       {/* Programme Detailed Cards */}
       <section className="py-16 sm:py-20 bg-canvas">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
@@ -95,12 +100,26 @@ export const ProgrammesPage: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Image Pane with Picture-Only 3D Cursor Tilt */}
                   <TiltPicture className="lg:col-span-4 relative min-h-[250px] border-b lg:border-b-0 lg:border-r border-rule overflow-hidden">
-                    <img
-                      src={prog.image}
-                      alt={prog.fullTitle}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute top-4 left-4 bg-obsidian px-3 py-1 font-mono text-xs font-medium text-saffron">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxPhoto({
+                          imageUrl: prog.image,
+                          caption: `${prog.fullTitle} (${prog.code})`,
+                          location: `${prog.goalLabel} (${prog.goalAcronym})`,
+                          tag: 'THEMATIC PROGRAMME',
+                        })
+                      }
+                      aria-label={`View photo for ${prog.fullTitle}`}
+                      className="block h-full w-full cursor-zoom-in text-left"
+                    >
+                      <img
+                        src={prog.image}
+                        alt={prog.fullTitle}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </button>
+                    <div className="pointer-events-none absolute top-4 left-4 bg-white/95 border border-rule px-3 py-1 font-mono text-xs font-semibold text-[#0f1714]">
                       {prog.code}
                     </div>
                   </TiltPicture>
@@ -146,25 +165,23 @@ export const ProgrammesPage: React.FC = () => {
                       {prog.slug.startsWith('custom-') ? (
                         <Link
                           to="/contact"
-                          className="group/btn inline-flex items-center gap-2.5 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors"
+                          className="inline-flex items-center justify-center bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors"
                         >
-                          <span>Inquire About This Initiative</span>
-                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          Inquire About This Initiative
                         </Link>
                       ) : (
                         <Link
                           to={`/programmes/${prog.slug}`}
-                          className="group/btn inline-flex items-center gap-2.5 bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors"
+                          className="inline-flex items-center justify-center bg-obsidian px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors"
                         >
-                          <span>Explore All {prog.components.length} Components</span>
-                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          Explore All {prog.components.length} Components
                         </Link>
                       )}
                       <Link
                         to="/work-with-us"
                         className="font-mono text-xs uppercase tracking-[0.12em] text-emerald hover:text-saffron"
                       >
-                        Partner on {prog.code} →
+                        Partner on {prog.code}
                       </Link>
                     </div>
                   </div>
@@ -174,6 +191,11 @@ export const ProgrammesPage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <PhotoLightboxModal
+        photo={lightboxPhoto}
+        onClose={() => setLightboxPhoto(null)}
+      />
     </div>
   );
 };

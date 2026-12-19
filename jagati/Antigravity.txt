@@ -1,0 +1,14 @@
+Integrate the supplied Jagati Foundation horizontal dividers into the existing website. Keep dividers.css next to the svg folder and load the stylesheet once. Use the SVG tiles directly. The png folder contains optional 4x exports. Open preview.html locally to see the patterns.
+
+Create a reusable decorative component that renders the following markup, swapping jf-leaves for the desired class.
+<div class="jf-divider jf-leaves" aria-hidden="true"></div>
+
+Place each divider between sections outside any constrained content wrapper. Preserve the CSS repeat-x behaviour and aspect ratio. Keep the existing typography, navigation and section spacing. Avoid stacking two borders at a section break.
+
+Suggested starting placements
+jf-checks     Replace the small dotted strip under the homepage ticker.
+jf-leaves     Between Core Values and Community Action Model.
+jf-diamonds   Between News & Updates and Trust Objectives.
+jf-celebration   Once above the footer, before the compliance strip.
+
+Use light section backgrounds to preserve contrast. In dark mode use a warm white backing (#FFFCF7) on the divider. Check at 375px, 768px and 1440px for overflow, distortion and visible seams. No animations or additional libraries needed.

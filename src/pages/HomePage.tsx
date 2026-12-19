@@ -10,13 +10,19 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Check,
   ChevronDown,
   ChevronRight,
+  Compass,
   Handshake,
+  HeartHandshake,
   Layers,
+  Lightbulb,
+  Share2,
   ShieldCheck,
+  Sprout,
+  Target,
+  Users,
 } from 'lucide-react';
 import {
   HERO_SLIDES,
@@ -24,6 +30,7 @@ import {
   NEWS_ARTICLES,
   OBJECTIVES,
   PROGRAMMES,
+  WHO_WE_ARE,
   WORK_WITH_US,
   type NewsArticle,
 } from '../data/siteData';
@@ -33,8 +40,6 @@ import {
   type GalleryPhotoRecord,
 } from '../lib/cms';
 import {
-  AnimatedCounter,
-  ArchitecturalRule,
   ClipReveal,
   InteractiveCursorCanvas,
   KineticMarquee,
@@ -42,10 +47,13 @@ import {
   SharpFrame,
   TiltPicture,
 } from '../components/MotionPrimitives';
+import { CycleCarousel } from '../components/CycleCarousel';
+import { TribalDivider } from '../components/HeritageBorders';
 import {
-  HorizontalWovenBorder,
-  WovenMotifStamp,
-} from '../components/HeritageBorders';
+  NewsArticleModal,
+  PhotoLightboxModal,
+  type LightboxPhoto,
+} from '../components/MediaModals';
 import { EXPO_OUT } from '../components/motionConfig';
 
 const MARQUEE_ITEMS = [
@@ -64,18 +72,75 @@ const ACCENT_STYLES = {
     topBar: 'border-t-4 border-t-emerald',
     badge: 'bg-emerald text-white',
     goalText: 'text-emerald',
+    cardWash: 'bg-gradient-to-br from-emerald/[0.06] via-surface to-surface',
   },
   saffron: {
     topBar: 'border-t-4 border-t-saffron',
     badge: 'bg-saffron text-white',
     goalText: 'text-saffron',
+    cardWash: 'bg-gradient-to-br from-saffron/[0.07] via-surface to-surface',
   },
   teal: {
     topBar: 'border-t-4 border-t-ocean',
     badge: 'bg-ocean text-white',
     goalText: 'text-ocean',
+    cardWash: 'bg-gradient-to-br from-ocean/[0.06] via-surface to-surface',
   },
 };
+
+const NEWS_CARD_STYLES = [
+  {
+    topBar: 'border-t-4 border-t-saffron',
+    surface: 'bg-gradient-to-br from-saffron/[0.07] via-surface to-surface',
+    meta: 'text-saffron',
+    cta: 'text-saffron group-hover:text-ocean',
+  },
+  {
+    topBar: 'border-t-4 border-t-ocean',
+    surface: 'bg-gradient-to-br from-ocean/[0.07] via-surface to-surface',
+    meta: 'text-ocean',
+    cta: 'text-ocean group-hover:text-saffron',
+  },
+  {
+    topBar: 'border-t-4 border-t-emerald',
+    surface: 'bg-gradient-to-br from-emerald/[0.07] via-surface to-surface',
+    meta: 'text-emerald',
+    cta: 'text-emerald group-hover:text-saffron',
+  },
+];
+
+const CORE_VALUE_STYLES = [
+  {
+    icon: HeartHandshake,
+    chip: 'bg-saffron/12 text-saffron border-saffron/25',
+    titleAccent: 'text-saffron',
+  },
+  {
+    icon: Users,
+    chip: 'bg-ocean/12 text-ocean border-ocean/25',
+    titleAccent: 'text-ocean',
+  },
+  {
+    icon: Lightbulb,
+    chip: 'bg-emerald/12 text-emerald border-emerald/25',
+    titleAccent: 'text-emerald',
+  },
+  {
+    icon: Share2,
+    chip: 'bg-ocean/12 text-ocean border-ocean/25',
+    titleAccent: 'text-ocean',
+  },
+  {
+    icon: ShieldCheck,
+    chip: 'bg-saffron/12 text-saffron border-saffron/25',
+    titleAccent: 'text-saffron',
+  },
+  {
+    icon: Sprout,
+    chip: 'bg-emerald/12 text-emerald border-emerald/25',
+    titleAccent: 'text-emerald',
+  },
+];
 
 export const HomePage: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -84,6 +149,8 @@ export const HomePage: React.FC = () => {
   const [mobileOpenObj, setMobileOpenObj] = useState<number | null>(0);
   const [cmsNews, setCmsNews] = useState<NewsArticle[]>([]);
   const [cmsGallery, setCmsGallery] = useState<GalleryPhotoRecord[]>([]);
+  const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
+  const [activeNewsModal, setActiveNewsModal] = useState<NewsArticle | null>(null);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -125,6 +192,17 @@ export const HomePage: React.FC = () => {
       } else {
         goToPrevSlide();
       }
+      return;
+    }
+
+    if (Math.hypot(dx, dy) < 8) {
+      const slide = HERO_SLIDES[slideIdx];
+      setLightboxPhoto({
+        imageUrl: slide.image,
+        caption: slide.caption,
+        location: slide.location,
+        tag: 'FIELD ARCHIVE',
+      });
     }
   };
 
@@ -155,7 +233,6 @@ export const HomePage: React.FC = () => {
   }, [slideIdx]);
 
   const currentSlide = HERO_SLIDES[slideIdx];
-  const totalComponents = PROGRAMMES.reduce((sum, p) => sum + p.components.length, 0);
 
   return (
     <div>
@@ -163,7 +240,7 @@ export const HomePage: React.FC = () => {
       <section
         onMouseMove={handleHeroMove}
         onMouseLeave={handleHeroLeave}
-        className="relative bg-hero-luminous text-ink overflow-hidden border-b border-rule"
+        className="relative bg-hero-luminous text-ink overflow-hidden"
       >
         <InteractiveCursorCanvas />
 
@@ -172,27 +249,19 @@ export const HomePage: React.FC = () => {
             {/* Hero Typography Column */}
             <div className="lg:col-span-7 flex flex-col justify-between space-y-7">
               <div className="space-y-6">
-                <ClipReveal>
-                  <div className="inline-flex items-center gap-3 border border-ocean/25 bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ocean font-semibold shadow-xs">
-                    <span className="h-2 w-2 bg-saffron" />
-                    <span>PUBLIC CHARITABLE TRUST • INDIA</span>
-                  </div>
-                </ClipReveal>
-
                 <ClipReveal delay={0.04}>
-                  <h1 className="font-display text-4xl sm:text-5xl xl:text-[64px] font-bold uppercase leading-[1.03] tracking-[-0.03em] text-ink">
-                    SUSTAINABLE PATHWAYS{' '}
-                    <span className="text-saffron">FOR INCLUSIVE</span>{' '}
-                    <span className="text-emerald">DEVELOPMENT</span>
+                  <h1 className="font-display text-4xl sm:text-5xl xl:text-[60px] font-bold uppercase leading-[1.04] tracking-[-0.03em] text-ink">
+                    EMPOWERING{' '}
+                    <span className="text-saffron">TRIBAL COMMUNITIES.</span>
+                    <br />
+                    BUILDING{' '}
+                    <span className="text-emerald">SUSTAINABLE FUTURES.</span>
                   </h1>
                 </ClipReveal>
 
                 <ClipReveal delay={0.08}>
                   <p className="max-w-2xl text-base sm:text-lg text-ink-muted leading-[1.7]">
-                    <strong className="text-ink font-semibold">
-                      Joint Action For Growth And Transformative Initiatives (JAGATI) Foundation
-                    </strong>{' '}
-                    bridges policy, scientific knowledge, and community ownership—empowering rural, tribal, and marginalized communities across India.
+                    {HOME_INTRO.heroIntro}
                   </p>
                 </ClipReveal>
 
@@ -200,23 +269,15 @@ export const HomePage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-3.5 pt-2">
                     <Link
                       to="/programmes"
-                      className="group inline-flex items-center gap-3 bg-saffron px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
+                      className="inline-flex items-center justify-center bg-saffron px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
                     >
-                      <span>Explore 07 Programmes</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      Explore Programmes
                     </Link>
                     <Link
                       to="/work-with-us"
-                      className="group inline-flex items-center gap-3 border border-ocean bg-ocean px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-ocean"
+                      className="inline-flex items-center justify-center border border-ocean bg-ocean px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-ocean"
                     >
-                      <span>Work With Us</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                    <Link
-                      to="/donate"
-                      className="inline-flex items-center gap-2 border border-emerald bg-surface px-5 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-emerald transition-colors hover:bg-emerald hover:text-white"
-                    >
-                      <span>Donate (80G)</span>
+                      Work With Us
                     </Link>
                   </div>
                 </ClipReveal>
@@ -248,15 +309,14 @@ export const HomePage: React.FC = () => {
               className="lg:col-span-5 relative"
             >
               {/* Crisp offset architectural frame */}
-              <motion.div
+              <div
                 aria-hidden
-                animate={{ x: [0, 4, 0], y: [0, -4, 0] }}
-                transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
                 className="hidden sm:block absolute -bottom-3 -right-3 top-3 left-3 border-2 border-ocean/25 bg-ocean/5 pointer-events-none"
               />
 
               <div
                 onTouchStart={(e) => {
+                  if ((e.target as HTMLElement).closest('button')) return;
                   const t = e.changedTouches[0];
                   if (t) handleSwipeStart(t.clientX, t.clientY);
                 }}
@@ -273,7 +333,7 @@ export const HomePage: React.FC = () => {
                   if (e.pointerType === 'touch') return;
                   handleSwipeEnd(e.clientX, e.clientY);
                 }}
-                className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-surface overflow-hidden shadow-sm touch-pan-y select-none cursor-grab active:cursor-grabbing"
+                className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-surface overflow-hidden shadow-sm touch-pan-y select-none cursor-zoom-in"
               >
                 <span className="pointer-events-none absolute top-0 left-0 z-20 h-3.5 w-3.5 border-t-3 border-l-3 border-saffron" />
                 <span className="pointer-events-none absolute bottom-0 right-0 z-20 h-3.5 w-3.5 border-b-3 border-r-3 border-emerald" />
@@ -316,7 +376,7 @@ export const HomePage: React.FC = () => {
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="bg-surface/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink"
+                    className="bg-white/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0f1714]"
                   >
                     FIELD ARCHIVE // {currentSlide.id} / 06
                   </motion.span>
@@ -325,7 +385,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       aria-label="Previous field image"
                       onClick={goToPrevSlide}
-                      className="flex h-8 w-8 items-center justify-center border border-rule bg-surface/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center border border-rule bg-white/95 text-[#0f1714] hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                     </button>
@@ -333,7 +393,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       aria-label="Next field image"
                       onClick={goToNextSlide}
-                      className="flex h-8 w-8 items-center justify-center border border-rule bg-surface/95 text-ink hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center border border-rule bg-white/95 text-[#0f1714] hover:bg-saffron hover:text-white hover:border-saffron transition-colors cursor-pointer"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
@@ -342,9 +402,9 @@ export const HomePage: React.FC = () => {
 
                 {/* Bottom slide caption + animated timer bars */}
                 <div className="absolute bottom-0 left-0 right-0 z-10 p-5 space-y-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-saffron font-semibold">
+                  <span className="inline-block bg-white/95 border border-rule px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0f1714] font-semibold">
                     {currentSlide.location}
-                  </div>
+                  </span>
                   <p className="font-display text-base sm:text-lg font-bold text-white leading-snug">
                     {currentSlide.caption}
                   </p>
@@ -382,33 +442,173 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. KINETIC MANDATE MARQUEE + REFINED HORIZONTAL BORDER */}
+      {/* 2. KINETIC MANDATE MARQUEE + TRIBAL CHECKS DIVIDER */}
       <KineticMarquee items={MARQUEE_ITEMS} dark={false} />
-      <HorizontalWovenBorder variant="pasapalli" />
+      <TribalDivider variant="checks" />
 
-      {/* 3. LATEST NEWS & FIELD DISPATCHES (TOP SECTION — NEWEST FIRST) */}
-      <section className="py-14 sm:py-20 bg-surface border-b border-rule">
+      {/* 3. COMPACT PURPOSE (VISION & MISSION) + HORIZONTAL 6 CORE VALUES STRIP */}
+      <section className="py-10 sm:py-14 bg-surface">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-10">
+          {/* Compact Vision & Mission Editorial Band */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="lg:col-span-4 space-y-3">
+              <SectionTag index="PURPOSE" label="VISION & MISSION" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-ink leading-tight">
+                Grounded in Community Leadership & Ecological Harmony
+              </h2>
+              <div className="flex flex-wrap gap-4 pt-1">
+                <Link
+                  to="/who-we-are#vision-mission"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-ocean font-semibold hover:text-saffron transition-colors"
+                >
+                  About JAGATI Foundation
+                </Link>
+                <Link
+                  to="/who-we-are#trustees"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-emerald font-semibold hover:text-saffron transition-colors"
+                >
+                  Board & Team
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <motion.div
+                whileHover={{ y: -5, scale: 1.01 }}
+                transition={{ duration: 0.22, ease: EXPO_OUT }}
+                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-ocean/10 via-ocean/[0.04] to-surface dark:from-ocean/25 dark:via-ocean/15 dark:to-surface border border-ocean/25 hover:border-ocean/60 hover:shadow-lg p-5 sm:p-6 space-y-2.5 transition-colors cursor-default"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ocean font-semibold">
+                    OUR VISION
+                  </div>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ocean/15 text-ocean group-hover:bg-ocean group-hover:text-white transition-colors">
+                    <Compass className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
+                  </span>
+                </div>
+                <h3 className="font-display text-lg font-bold uppercase text-ink group-hover:text-ocean transition-colors leading-snug">
+                  Inclusive, Equitable & Sustainable Society
+                </h3>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  {WHO_WE_ARE.vision.statement}
+                </p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -5, scale: 1.01 }}
+                transition={{ duration: 0.22, ease: EXPO_OUT }}
+                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald/10 via-emerald/[0.04] to-surface dark:from-emerald/25 dark:via-emerald/15 dark:to-surface border border-emerald/25 hover:border-emerald/60 hover:shadow-lg p-5 sm:p-6 space-y-2.5 transition-colors cursor-default"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald font-semibold">
+                    OUR MISSION
+                  </div>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald/15 text-emerald group-hover:bg-emerald group-hover:text-white transition-colors">
+                    <Target className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                  </span>
+                </div>
+                <h3 className="font-display text-lg font-bold uppercase text-ink group-hover:text-emerald transition-colors leading-snug">
+                  Empowering Communities Through Collective Action
+                </h3>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  {WHO_WE_ARE.mission.statement}
+                </p>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* All 6 Core Values Together Horizontally With Icons */}
+          <div className="pt-8 border-t border-rule space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1.5">
+                <SectionTag index="ETHOS" label="CORE PRINCIPLES" />
+                <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-ink">
+                  Our Core Values
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-y-6 sm:gap-y-8 xl:gap-y-0 xl:divide-x divide-rule">
+              {WHO_WE_ARE.coreValues.map((val, idx) => {
+                const style = CORE_VALUE_STYLES[idx % CORE_VALUE_STYLES.length];
+                const Icon = style.icon;
+                return (
+                  <div
+                    key={val.title}
+                    className="xl:px-5 first:xl:pl-0 last:xl:pr-0 flex flex-col gap-3"
+                  >
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${style.chip}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-base font-bold uppercase text-ink leading-snug">
+                      {val.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+                      {val.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <TribalDivider variant="leaves" />
+
+      {/* 4. 7-STAGE 3D INTERACTIVE IMPLEMENTATION CYCLE */}
+      <section className="py-14 sm:py-20 bg-surface">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
+          <div className="space-y-3 max-w-3xl">
+            <SectionTag index="APPROACH" label="COMMUNITY ACTION MODEL" />
+            <ClipReveal>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
+                Our Seven-Stage Implementation Cycle
+              </h2>
+            </ClipReveal>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Select any stage across the interactive 3D architecture below to see how communities lead every step from baseline assessment to sustainable scale.
+            </p>
+          </div>
+
+          <CycleCarousel />
+        </div>
+      </section>
+
+      {/* 6. LATEST NEWS & UPDATES (TOP SECTION — NEWEST FIRST) */}
+      <section className="py-14 sm:py-20 bg-canvas">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-3">
-              <SectionTag index="LATEST NEWS" label="OUR NEWS ROOM" />
+              <SectionTag index="LATEST NEWS" label="NEWS & UPDATES" />
               <ClipReveal>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
-                  Latest News & Field Dispatches
+                  Latest News & Updates
                 </h2>
               </ClipReveal>
             </div>
-            <Link
-              to="/news-room"
-              className="inline-flex items-center gap-2 border border-ocean px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors self-start md:self-auto"
-            >
-              <span>All Dispatches</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-wrap gap-3 self-start md:self-auto">
+              <Link
+                to="/gallery"
+                className="inline-flex items-center justify-center border border-rule bg-surface px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink hover:border-ocean transition-colors"
+              >
+                Photos & Videos Gallery
+              </Link>
+              <Link
+                to="/news-room"
+                className="inline-flex items-center justify-center border border-ocean px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors"
+              >
+                All Updates
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[...cmsNews, ...NEWS_ARTICLES].slice(0, 3).map((article, idx) => (
+            {[...cmsNews, ...NEWS_ARTICLES].slice(0, 3).map((article, idx) => {
+              const newsStyle = NEWS_CARD_STYLES[idx % NEWS_CARD_STYLES.length];
+              return (
               <motion.div
                 key={article.slug}
                 initial={{ opacity: 0, y: 16 }}
@@ -417,176 +617,76 @@ export const HomePage: React.FC = () => {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: EXPO_OUT }}
               >
-                <SharpFrame className="h-full flex flex-col">
+                <SharpFrame
+                  className={`h-full rounded-2xl overflow-hidden ${newsStyle.topBar} ${newsStyle.surface}`}
+                  contentClassName="flex flex-col"
+                >
                   <TiltPicture className="relative h-52 overflow-hidden border-b border-rule bg-surface">
                     {article.images[0] ? (
-                      <img
-                        src={article.images[0]}
-                        alt={article.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxPhoto({
+                            imageUrl: article.images[0],
+                            caption: article.title,
+                            location: article.location,
+                            tag: article.category.toUpperCase(),
+                          })
+                        }
+                        aria-label={`View photo for ${article.title}`}
+                        className="block h-full w-full cursor-zoom-in text-left"
+                      >
+                        <img
+                          src={article.images[0]}
+                          alt={article.title}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </button>
                     ) : (
                       <div className="h-full w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
                         JAGATI Dispatch
                       </div>
                     )}
-                    <span className="absolute top-3 left-3 bg-ocean px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">
+                    <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-white/95 border border-rule px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0f1714]">
                       {article.category}
                     </span>
                   </TiltPicture>
-                  <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveNewsModal(article)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveNewsModal(article);
+                      }
+                    }}
+                    className="p-6 flex-1 flex flex-col justify-between cursor-pointer group text-left"
+                  >
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ocean font-semibold">
+                      <div className={`font-mono text-[11px] uppercase tracking-[0.12em] font-semibold ${newsStyle.meta}`}>
                         {article.date} // {article.location}
                       </div>
-                      <h3 className="mt-2.5 font-display text-lg sm:text-xl font-bold text-ink leading-snug">
+                      <h3 className="mt-2.5 font-display text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-ocean transition-colors">
                         {article.title}
                       </h3>
                       <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
                         {article.excerpt}
                       </p>
                     </div>
-                    <Link
-                      to={`/news-room?article=${article.slug}`}
-                      className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] text-emerald group-hover:text-saffron transition-colors"
-                    >
-                      <span>Read Full Dispatch</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                    <div className={`mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] transition-colors ${newsStyle.cta}`}>
+                      <span>Read Full Update</span>
+                    </div>
                   </div>
                 </SharpFrame>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4. INSTITUTIONAL CHARTER & METRICS — CRISP WHITE & CANVAS */}
-      <section className="py-16 sm:py-24 bg-canvas">
-        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Narrative */}
-            <div className="lg:col-span-7 space-y-6">
-              <SectionTag index="CHARTER" label="INSTITUTIONAL CHARTER" />
-              <ClipReveal>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
-                  Bridging Policy, Practice & People at the Grassroots
-                </h2>
-              </ClipReveal>
-              <ArchitecturalRule />
-              <div className="space-y-4 text-ink-muted leading-[1.75] text-base sm:text-[17px]">
-                {HOME_INTRO.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  to="/who-we-are"
-                  className="group inline-flex items-center gap-2 border border-ocean bg-ocean px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-emerald hover:border-emerald transition-colors"
-                >
-                  <span>Read Vision, Mission & Trustees</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Link
-                  to="/who-we-are#team"
-                  className="inline-flex items-center gap-2 border border-rule bg-surface px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-ink hover:border-ocean transition-colors"
-                >
-                  <span>Meet Leadership Team</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Triad-Colored Stat Matrix with Motion Lift */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
-                <SharpFrame className="h-full p-6 border-t-4 border-t-emerald">
-                  <div className="flex items-center justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted font-medium">
-                      FOUNDATION MANDATE
-                    </div>
-                    <WovenMotifStamp motif="star" className="h-4 w-4 text-emerald" />
-                  </div>
-                  <div className="mt-3 font-condensed text-5xl sm:text-6xl font-bold text-emerald">
-                    <AnimatedCounter target={7} pad={2} />
-                  </div>
-                  <div className="mt-2 font-display text-sm font-bold text-ink">
-                    Core Trust Objectives
-                  </div>
-                  <p className="mt-1 text-xs sm:text-sm text-ink-muted leading-snug">
-                    From livelihood security to climate & disaster resilience
-                  </p>
-                </SharpFrame>
-              </motion.div>
-
-              <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
-                <SharpFrame className="h-full p-6 border-t-4 border-t-ocean">
-                  <div className="flex items-center justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted font-medium">
-                      THEMATIC ARCHITECTURE
-                    </div>
-                    <WovenMotifStamp motif="rosette" className="h-4 w-4 text-ocean" />
-                  </div>
-                  <div className="mt-3 font-condensed text-5xl sm:text-6xl font-bold text-ocean">
-                    <AnimatedCounter target={7} pad={2} />
-                  </div>
-                  <div className="mt-2 font-display text-sm font-bold text-ink">
-                    Integrated Programmes
-                  </div>
-                  <p className="mt-1 text-xs sm:text-sm text-ink-muted leading-snug">
-                    J-LEDI, J-CRI, J-FNHI, J-WEI, J-RIGI, J-EDRI & J-RKPEI
-                  </p>
-                </SharpFrame>
-              </motion.div>
-
-              <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
-                <SharpFrame className="h-full p-6 border-t-4 border-t-saffron">
-                  <div className="flex items-center justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted font-medium">
-                      ACTION PORTFOLIO
-                    </div>
-                    <WovenMotifStamp motif="fish" className="h-4 w-4 text-saffron" />
-                  </div>
-                  <div className="mt-3 font-condensed text-5xl sm:text-6xl font-bold text-saffron">
-                    <AnimatedCounter target={totalComponents} suffix="+" />
-                  </div>
-                  <div className="mt-2 font-display text-sm font-bold text-ink">
-                    Grassroots Components
-                  </div>
-                  <p className="mt-1 text-xs sm:text-sm text-ink-muted leading-snug">
-                    Covering FPOs, SHGs, GIS mapping, FRA, WASH & research
-                  </p>
-                </SharpFrame>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.2 }}
-                className="h-full"
-              >
-                <SharpFrame dark className="h-full border-ocean bg-ocean p-6 text-white flex flex-col justify-between">
-                  <div className="flex items-center justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-saffron font-semibold">
-                      FLAGSHIP TARGET
-                    </div>
-                    <WovenMotifStamp motif="spire" className="h-4 w-4 text-saffron" />
-                  </div>
-                  <div className="mt-3 font-condensed text-5xl sm:text-6xl font-bold text-white">
-                    <AnimatedCounter target={100} />
-                  </div>
-                  <div className="mt-2 font-display text-sm font-bold text-white">
-                    J-100 Learning Villages
-                  </div>
-                  <p className="mt-1 text-xs sm:text-sm text-white/90 leading-snug">
-                    Community-led Climate-Resilient Rural Villages model
-                  </p>
-                </SharpFrame>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <HorizontalWovenBorder variant="diamond" />
+      <TribalDivider variant="diamonds" />
 
       {/* 4. SEVEN CORE OBJECTIVES — CRISP READABLE INDEX */}
       <section className="py-16 sm:py-24 bg-surface">
@@ -664,9 +764,6 @@ export const HomePage: React.FC = () => {
                             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-saffron font-semibold">
                               {obj.code} // {obj.tag}
                             </span>
-                            <span className="font-condensed text-2xl font-bold text-ink/20">
-                              0{idx + 1} / 07
-                            </span>
                           </div>
                           <h3 className="font-display text-xl font-bold text-ink leading-snug">
                             {obj.numeral}) {obj.title}
@@ -677,10 +774,9 @@ export const HomePage: React.FC = () => {
                           <div className="pt-3 border-t border-rule">
                             <Link
                               to="/programmes"
-                              className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
+                              className="inline-flex items-center font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
                             >
-                              <span>See Translating Programmes</span>
-                              <ArrowRight className="h-4 w-4" />
+                              See Translating Programmes
                             </Link>
                           </div>
                         </div>
@@ -710,10 +806,7 @@ export const HomePage: React.FC = () => {
                     }`}
                   >
                     {selected && (
-                      <motion.span
-                        layoutId="objective-active-pill"
-                        className="absolute left-0 top-0 bottom-0 w-1 bg-saffron"
-                      />
+                      <span className="absolute left-0 top-0 bottom-0 w-1 bg-saffron" />
                     )}
                     <div className="flex items-start gap-3.5">
                       <span
@@ -761,9 +854,6 @@ export const HomePage: React.FC = () => {
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-saffron font-semibold">
                       {OBJECTIVES[activeObj].code} // {OBJECTIVES[activeObj].tag}
                     </span>
-                    <span className="font-condensed text-4xl font-bold text-ink/20">
-                      0{activeObj + 1} / 07
-                    </span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight">
                     {OBJECTIVES[activeObj].numeral}) {OBJECTIVES[activeObj].title}
@@ -780,18 +870,15 @@ export const HomePage: React.FC = () => {
                 </span>
                 <Link
                   to="/programmes"
-                  className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
+                  className="inline-flex items-center font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
                 >
-                  <span>See Translating Programmes</span>
-                  <ArrowRight className="h-4 w-4" />
+                  See Translating Programmes
                 </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <HorizontalWovenBorder variant="kumbha" />
 
       {/* 5. UNIFIED ACTION & COLLABORATION HUB — PROGRAMMES + WORK WITH US AS CO-EQUAL PILLARS */}
       <section className="py-16 sm:py-24 bg-canvas">
@@ -815,7 +902,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center gap-2 border border-ocean bg-ocean px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-emerald hover:border-emerald transition-colors"
               >
                 <Layers className="h-4 w-4" />
-                <span>All 07 Programmes</span>
+                <span>All Programmes</span>
               </Link>
               <Link
                 to="/work-with-us"
@@ -827,17 +914,17 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Part A: Seven Integrated Programmes */}
+          {/* Thematic Programmes */}
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-emerald font-semibold">
-                PART A // SEVEN THEMATIC PROGRAMMES (J-LEDI TO J-RKPEI)
+                THEMATIC PROGRAMMES (J-LEDI TO J-RKPEI)
               </div>
               <Link
                 to="/programmes"
-                className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ocean hover:text-saffron font-semibold"
+                className="hidden sm:inline-flex items-center font-mono text-xs uppercase tracking-[0.14em] text-ocean hover:text-saffron font-semibold"
               >
-                Full Programme Directory <ArrowUpRight className="h-3.5 w-3.5" />
+                Full Programme Directory
               </Link>
             </div>
 
@@ -853,66 +940,73 @@ export const HomePage: React.FC = () => {
                     transition={{ duration: 0.4, delay: index * 0.04, ease: EXPO_OUT }}
                     className={index === 6 ? 'md:col-span-2 lg:col-span-3' : ''}
                   >
-                    <SharpFrame className={`h-full ${style.topBar}`}>
-                      <Link
-                        to={`/programmes/${prog.slug}`}
-                        className="group block h-full"
+                    <SharpFrame className={`h-full rounded-xl overflow-hidden ${style.topBar} ${style.cardWash}`}>
+                      <div
+                        className={`grid ${
+                          index === 6 ? 'lg:grid-cols-12' : 'grid-cols-1'
+                        } h-full`}
                       >
-                        <div
-                          className={`grid ${
-                            index === 6 ? 'lg:grid-cols-12' : 'grid-cols-1'
-                          } h-full`}
+                        <TiltPicture
+                          className={`relative overflow-hidden border-b ${
+                            index === 6
+                              ? 'lg:col-span-4 lg:border-b-0 lg:border-r h-56 lg:h-full'
+                              : 'h-48'
+                          } border-rule`}
                         >
-                          <TiltPicture
-                            className={`relative overflow-hidden border-b ${
-                              index === 6
-                                ? 'lg:col-span-4 lg:border-b-0 lg:border-r h-56 lg:h-full'
-                                : 'h-48'
-                            } border-rule`}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightboxPhoto({
+                                imageUrl: prog.image,
+                                caption: `${prog.fullTitle} (${prog.code})`,
+                                location: prog.goalAcronym,
+                                tag: 'THEMATIC PROGRAMME',
+                              })
+                            }
+                            aria-label={`View photo for ${prog.shortTitle}`}
+                            className="block h-full w-full cursor-zoom-in text-left"
                           >
                             <img
                               src={prog.image}
                               alt={prog.fullTitle}
                               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                             />
-                            <div className="absolute top-3 left-3 flex items-center gap-2">
-                              <span
-                                className={`px-2.5 py-1 font-mono text-[11px] font-semibold ${style.badge}`}
-                              >
-                                {prog.code}
-                              </span>
-                              <span className="bg-surface/95 border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink font-medium">
-                                {prog.components.length} Components
-                              </span>
-                            </div>
-                          </TiltPicture>
-
-                          <div
-                            className={`p-6 flex flex-col justify-between ${
-                              index === 6 ? 'lg:col-span-8' : ''
-                            }`}
-                          >
-                            <div>
-                              <div
-                                className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${style.goalText}`}
-                              >
-                                GOAL // {prog.goalAcronym}
-                              </div>
-                              <h3 className="mt-2 font-display text-xl font-bold text-ink group-hover:text-ocean transition-colors">
-                                {prog.shortTitle}
-                              </h3>
-                              <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                {prog.summary}
-                              </p>
-                            </div>
-
-                            <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold group-hover:text-saffron transition-colors">
-                              <span>Inspect {prog.code} Framework</span>
-                              <ArrowUpRight className="h-4 w-4 text-saffron transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                            </div>
+                          </button>
+                          <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2">
+                            <span className="bg-white/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0f1714]">
+                              {prog.code}
+                            </span>
+                            <span className="bg-white/95 border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#0f1714] font-medium">
+                              {prog.components.length} Components
+                            </span>
                           </div>
-                        </div>
-                      </Link>
+                        </TiltPicture>
+
+                        <Link
+                          to={`/programmes/${prog.slug}`}
+                          className={`group p-6 flex flex-col justify-between ${
+                            index === 6 ? 'lg:col-span-8' : ''
+                          }`}
+                        >
+                          <div>
+                            <div
+                              className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${style.goalText}`}
+                            >
+                              GOAL // {prog.goalAcronym}
+                            </div>
+                            <h3 className="mt-2 font-display text-xl font-bold text-ink group-hover:text-ocean transition-colors">
+                              {prog.shortTitle}
+                            </h3>
+                            <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                              {prog.summary}
+                            </p>
+                          </div>
+
+                          <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold group-hover:text-saffron transition-colors">
+                            <span>Inspect {prog.code} Framework</span>
+                          </div>
+                        </Link>
+                      </div>
                     </SharpFrame>
                   </motion.div>
                 );
@@ -920,12 +1014,12 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Part B: Work With Us — Co-Equal Collaboration Pillars */}
+          {/* Work With Us — Co-Equal Collaboration Pillars */}
           <div className="pt-8 border-t border-rule space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-saffron font-semibold">
-                  PART B // WORK WITH US (CO-EQUAL COLLABORATION TRACKS)
+                  WORK WITH US
                 </div>
                 <p className="mt-1.5 text-base text-ink-muted max-w-3xl">
                   Partner with JAGATI Foundation across CSR projects, government convergence, grassroots volunteering, and academic fieldwork.
@@ -933,21 +1027,20 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/donate"
-                className="inline-flex items-center gap-2 bg-emerald px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors self-start sm:self-auto shrink-0"
+                className="inline-flex items-center justify-center bg-emerald px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-saffron transition-colors self-start sm:self-auto shrink-0"
               >
-                <span>Support via 80G Donation</span>
-                <ArrowUpRight className="h-4 w-4" />
+                Support via 80G Donation
               </Link>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {WORK_WITH_US.tracks.map((track, idx) => {
-                const barColor =
+                const trackAccent =
                   idx === 0
-                    ? 'border-t-4 border-t-ocean'
+                    ? 'border-t-4 border-t-ocean bg-gradient-to-br from-ocean/[0.06] via-surface to-surface'
                     : idx === 1
-                    ? 'border-t-4 border-t-emerald'
-                    : 'border-t-4 border-t-saffron';
+                    ? 'border-t-4 border-t-emerald bg-gradient-to-br from-emerald/[0.06] via-surface to-surface'
+                    : 'border-t-4 border-t-saffron bg-gradient-to-br from-saffron/[0.07] via-surface to-surface';
                 return (
                   <motion.div
                     key={track.id}
@@ -955,22 +1048,20 @@ export const HomePage: React.FC = () => {
                     transition={{ duration: 0.2 }}
                   >
                     <SharpFrame
-                      className={`h-full p-6 sm:p-7 flex flex-col justify-between ${barColor}`}
+                      className={`h-full rounded-2xl overflow-hidden p-6 sm:p-7 ${trackAccent}`}
+                      contentClassName="flex flex-col justify-between"
                     >
                       <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-rule pb-3">
-                          <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-saffron">
-                            {track.code}
-                          </span>
-                          <Handshake className="h-4 w-4 text-ocean" />
-                        </div>
-                        <div>
-                          <h3 className="font-display text-xl font-bold text-ink">
-                            {track.title}
-                          </h3>
-                          <p className="mt-1 font-mono text-[11px] text-ocean font-medium">
-                            {track.subtitle}
-                          </p>
+                        <div className="flex items-start justify-between gap-3 border-b border-rule pb-3">
+                          <div>
+                            <h3 className="font-display text-xl font-bold text-ink">
+                              {track.title}
+                            </h3>
+                            <p className="mt-1 font-mono text-[11px] text-ocean font-medium">
+                              {track.subtitle}
+                            </p>
+                          </div>
+                          <Handshake className="h-4 w-4 text-ocean shrink-0 mt-1" />
                         </div>
                         <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
                           {track.description}
@@ -992,7 +1083,6 @@ export const HomePage: React.FC = () => {
                         className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
                       >
                         <span>Apply / Collaborate</span>
-                        <ArrowUpRight className="h-4 w-4 text-saffron" />
                       </Link>
                     </SharpFrame>
                   </motion.div>
@@ -1003,10 +1093,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <HorizontalWovenBorder variant="diamond" />
-
       {cmsGallery.length > 0 && (
-        <section className="py-14 sm:py-20 bg-canvas border-t border-rule">
+        <section className="py-14 sm:py-20 bg-surface">
           <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
             <div className="space-y-3">
               <SectionTag index="GALLERY" label="RECENT FIELD ARCHIVE" />
@@ -1018,11 +1106,25 @@ export const HomePage: React.FC = () => {
               {cmsGallery.slice(0, 6).map((photo) => (
                 <SharpFrame key={photo.id} className="overflow-hidden">
                   <TiltPicture className="h-56 overflow-hidden border-b border-rule">
-                    <img
-                      src={photo.image_url}
-                      alt={photo.caption}
-                      className="h-full w-full object-cover"
-                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxPhoto({
+                          imageUrl: photo.image_url,
+                          caption: photo.caption,
+                          location: photo.location || 'Odisha & India',
+                          tag: 'FIELD HIGHLIGHT',
+                        })
+                      }
+                      aria-label={`View photo: ${photo.caption}`}
+                      className="block h-full w-full cursor-zoom-in text-left"
+                    >
+                      <img
+                        src={photo.image_url}
+                        alt={photo.caption}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
                   </TiltPicture>
                   <div className="p-4 space-y-1">
                     {photo.location && (
@@ -1040,6 +1142,15 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
       )}
+
+      <PhotoLightboxModal
+        photo={lightboxPhoto}
+        onClose={() => setLightboxPhoto(null)}
+      />
+      <NewsArticleModal
+        article={activeNewsModal}
+        onClose={() => setActiveNewsModal(null)}
+      />
     </div>
   );
 };

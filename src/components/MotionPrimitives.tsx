@@ -192,6 +192,7 @@ export const ArchitecturalRule: React.FC<ArchitecturalRuleProps> = ({
 interface SharpFrameProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   className?: string;
+  contentClassName?: string;
   dark?: boolean;
   interactive?: boolean;
 }
@@ -203,6 +204,7 @@ interface SharpFrameProps extends HTMLMotionProps<'div'> {
 export const SharpFrame: React.FC<SharpFrameProps> = ({
   children,
   className = '',
+  contentClassName = '',
   dark = false,
   interactive = true,
   ...rest
@@ -269,7 +271,7 @@ export const SharpFrame: React.FC<SharpFrameProps> = ({
             : 'border-emerald/50 group-hover:border-ocean group-hover:h-3.5 group-hover:w-3.5'
         }`}
       />
-      <div className="relative z-10 h-full">{children}</div>
+      <div className={`relative z-10 h-full ${contentClassName}`}>{children}</div>
     </motion.div>
   );
 };
@@ -403,7 +405,7 @@ export const KineticMarquee: React.FC<KineticMarqueeProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden border-y py-3.5 ${
+      className={`relative overflow-hidden border-t py-3.5 ${
         dark
           ? 'border-white/15 bg-obsidian text-canvas'
           : 'border-rule bg-surface text-ink'

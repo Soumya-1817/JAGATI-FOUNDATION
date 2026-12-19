@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, CheckSquare, Mail } from 'lucide-react';
+import { CheckSquare, Mail } from 'lucide-react';
 import { BRAND } from '../data/siteData';
 import { EXPO_OUT } from './motionConfig';
 
@@ -166,10 +166,9 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
-              className="group inline-flex items-center gap-2.5 bg-obsidian px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center bg-obsidian px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors cursor-pointer"
             >
-              <span>Submit Inquiry</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Submit Inquiry
             </button>
             <span className="font-mono text-[11px] text-ink-muted">
               Direct: {BRAND.email}

@@ -136,6 +136,26 @@ html.dark .bg-header-luminous {
   z-index: 9999;
 }
 
+/* Tactile squeeze micro-interaction across all buttons and interactive CTA controls */
+button,
+a[class*="bg-"],
+a[class*="border-"] {
+  transition-property: color, background-color, border-color, box-shadow, transform, scale, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):active,
+a[class*="bg-"]:active,
+a[class*="border-"]:active {
+  scale: 0.945;
+}
+
+/* Supplied tribal horizontal SVG dividers: warm white backing in dark mode for contrast */
+.dark .jf-divider {
+  background-color: #fffcf7;
+}
+
 /* Clean sharp-edged scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

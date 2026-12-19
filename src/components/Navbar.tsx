@@ -26,13 +26,19 @@ const WORK_LINKS: NavDropdownItem[] = [
   { label: 'Academic & Field Internships', to: '/work-with-us?track=internship', code: '03' },
 ];
 
+const GALLERY_LINKS: NavDropdownItem[] = [
+  { label: 'Photos', to: '/gallery#photos' },
+  { label: 'Videos', to: '/gallery#videos' },
+  { label: 'News & Updates', to: '/news-room' },
+];
+
 export const Navbar: React.FC = () => {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const routeKey = `${location.pathname}${location.hash}${location.search}`;
   const [openMenu, setOpenMenu] = useState<{
     key: string;
-    menu: 'who' | 'prog' | 'work';
+    menu: 'who' | 'prog' | 'gallery' | 'work';
   } | null>(null);
   const [mobileOpenKey, setMobileOpenKey] = useState<string | null>(null);
 
@@ -54,7 +60,7 @@ export const Navbar: React.FC = () => {
   return (
     <header
       onMouseLeave={() => setOpenMenu(null)}
-      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
+      className={`sticky top-0 z-40 w-full [transform:translateZ(0)] transition-colors duration-300 ${
         scrolled
           ? 'bg-canvas/95 backdrop-blur-md border-b border-rule'
           : 'bg-canvas border-b border-rule'
@@ -182,21 +188,33 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          <Link
-            to="/news-room"
-            onMouseEnter={() => setOpenMenu(null)}
-            className={`relative px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
-              isActive('/news-room') ? 'text-emerald' : 'text-ink hover:text-emerald'
-            }`}
+          {/* Gallery (Photos, Videos & News) */}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu({ key: routeKey, menu: 'gallery' })}
           >
-            News Room
-            {isActive('/news-room') && (
-              <motion.span
-                layoutId="nav-active-bar"
-                className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
+            <Link
+              to="/gallery"
+              className={`relative flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3.5 py-2 font-display text-[11.5px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors ${
+                isActive('/gallery') || isActive('/news-room')
+                  ? 'text-emerald'
+                  : 'text-ink hover:text-emerald'
+              }`}
+            >
+              Gallery
+              <ChevronDown
+                className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                  activeMenu === 'gallery' ? 'rotate-180' : ''
+                }`}
               />
-            )}
-          </Link>
+              {(isActive('/gallery') || isActive('/news-room')) && (
+                <motion.span
+                  layoutId="nav-active-bar"
+                  className="absolute bottom-0 left-2 xl:left-2.5 2xl:left-3.5 right-2 xl:right-2.5 2xl:right-3.5 h-[2px] bg-saffron"
+                />
+              )}
+            </Link>
+          </div>
 
           {/* Work With Us */}
           <div
@@ -247,10 +265,9 @@ export const Navbar: React.FC = () => {
 
           <Link
             to="/donate"
-            className="group relative inline-flex items-center gap-1.5 2xl:gap-2 bg-saffron px-3.5 sm:px-4 2xl:px-5 py-2.5 font-display text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.12em] whitespace-nowrap text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
+            className="relative inline-flex items-center justify-center bg-saffron px-3.5 sm:px-4 2xl:px-5 py-2.5 font-display text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.12em] whitespace-nowrap text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
           >
-            <span>Donate Us</span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            Donate Us
           </Link>
 
           <button
@@ -353,6 +370,38 @@ export const Navbar: React.FC = () => {
                 </div>
               )}
 
+              {activeMenu === 'gallery' && (
+                <div className="grid grid-cols-12 gap-6">
+                  <div className="col-span-4 border-r border-rule pr-6">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-saffron">
+                      VISUAL ARCHIVE & DISPATCHES
+                    </div>
+                    <h3 className="mt-2 font-display text-xl font-bold text-ink">
+                      Field Photos, Community Videos & Latest News
+                    </h3>
+                    <p className="mt-2 text-sm text-ink-muted leading-relaxed">
+                      Explore grassroots photographs, field video stories, and recent news updates from JAGATI Foundation.
+                    </p>
+                  </div>
+                  <div className="col-span-8 grid grid-cols-3 gap-3">
+                    {GALLERY_LINKS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="group flex flex-col justify-between border border-rule p-4 hover:border-emerald hover:bg-canvas transition-colors"
+                      >
+                        <div className="flex items-center justify-end">
+                          <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-emerald" />
+                        </div>
+                        <div className="mt-4 font-display text-sm font-bold text-ink group-hover:text-emerald">
+                          {item.label}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {activeMenu === 'work' && (
                 <div className="grid grid-cols-12 gap-6">
                   <div className="col-span-4 border-r border-rule pr-6">
@@ -373,8 +422,7 @@ export const Navbar: React.FC = () => {
                         to={item.to}
                         className="group flex flex-col justify-between border border-rule p-4 hover:border-emerald hover:bg-canvas transition-colors"
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono text-xs text-saffron">{item.code}</span>
+                        <div className="flex items-center justify-end">
                           <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-emerald" />
                         </div>
                         <div className="mt-4 font-display text-sm font-bold text-ink group-hover:text-emerald">
@@ -404,11 +452,12 @@ export const Navbar: React.FC = () => {
               {[
                 { label: 'Home', to: '/' },
                 { label: 'Who We Are', to: '/who-we-are' },
-                { label: 'Programmes (07)', to: '/programmes' },
-                { label: 'Our News Room', to: '/news-room' },
+                { label: 'Programmes', to: '/programmes' },
+                { label: 'Gallery (Photos & Videos)', to: '/gallery' },
+                { label: 'News & Updates', to: '/news-room' },
                 { label: 'Work With Us', to: '/work-with-us' },
                 { label: 'Contact Us', to: '/contact' },
-                { label: 'Donate Us (80G Tax Benefit)', to: '/donate' },
+                { label: 'Donate Us', to: '/donate' },
               ].map((link) => (
                 <Link
                   key={link.to}

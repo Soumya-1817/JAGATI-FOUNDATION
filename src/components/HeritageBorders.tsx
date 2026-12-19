@@ -1,5 +1,25 @@
 import React, { useId } from 'react';
 
+export type TribalDividerVariant = 'celebration' | 'leaves' | 'checks' | 'diamonds';
+
+interface TribalDividerProps {
+  variant: TribalDividerVariant;
+  className?: string;
+}
+
+/**
+ * Reusable Odisha tribal heritage horizontal pattern divider backed by ../jagati/svg tiles.
+ */
+export const TribalDivider: React.FC<TribalDividerProps> = ({
+  variant,
+  className = '',
+}) => (
+  <div
+    className={`jf-divider jf-${variant}${className ? ` ${className}` : ''}`}
+    aria-hidden="true"
+  />
+);
+
 interface HorizontalWovenBorderProps {
   variant?: 'diamond' | 'pasapalli' | 'kumbha' | 'spire';
   className?: string;

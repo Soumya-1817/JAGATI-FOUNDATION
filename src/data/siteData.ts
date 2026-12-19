@@ -149,12 +149,117 @@ export const HERO_SLIDES = [
 ];
 
 export const HOME_INTRO = {
+  heroIntro:
+    'Established on 15 January 2026, Joint Action for Growth and Transformative Initiatives (JAGATI) Foundation advances inclusive, community-led development among rural, tribal, and marginalized communities. Named JAGATI ("Earth"), the Foundation protects natural resources, strengthens local institutions and livelihoods across Odisha State and across India, and fosters harmony between people and nature through collective action.',
   paragraphs: [
-    'Joint Action For Growth And Transformative Initiatives (JAGATI) Foundation is a visionary and action-oriented public charitable trust dedicated to fostering inclusive, equitable, and sustainable development in India, particularly among tribal, rural, and marginalized communities. The name JAGATI reflects a holistic worldview where governance, social systems, and transformative impact converge to create meaningful and long-lasting change.',
-    'The Foundation’s work is rooted in evidence-based practice, community-led action, and collaborative partnerships across sectors. Established with deep experience in rural development, livelihoods, policy advocacy, natural resource governance, and knowledge management, JAGATI bridges the gap between policy, practice, and people by building resilient systems that strengthen livelihoods, social institutions, ecological balance, and governance capacities at the grassroots.',
-    'JAGATI Foundation believes that sustainable and equitable development requires the integration of social justice, scientific knowledge, community ownership, and ethical governance. Through strategic engagement with government agencies, civil society, academic institutions, private sector partners, and local communities, JAGATI co-creates alternative pathways where people and ecosystems thrive together.',
+    'Joint Action for Growth and Transformative Initiatives (JAGATI) Foundation is a non-profit development organisation established on 15 January 2026, committed to advancing inclusive, sustainable and community-led development among rural, tribal and marginalised communities. The name JAGATI, meaning "Earth", reflects its commitment to protecting natural resources, fostering harmony between people and nature, and promoting sustainable development through collective action.',
+    'Guided by the belief that communities must be active participants in development, JAGATI works to strengthen local capacities, institutions, livelihoods and access to opportunities. It combines traditional knowledge and community experience with scientific approaches, innovation and evidence-based planning across Odisha State and across India.',
+    'Guided by its vision, "Sustainable Pathways for Inclusive Development", JAGATI builds partnerships with government, civil society, academic institutions, CSR partners, donors and development agencies to emerge as a credible institution for community-led development, applied research and sustainable social transformation.',
   ],
 };
+
+export interface CycleStage {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  focusPoints: string[];
+  accent: 'saffron' | 'emerald' | 'ocean';
+}
+
+export const IMPLEMENTATION_CYCLE: CycleStage[] = [
+  {
+    id: 'needs-assessment',
+    title: 'Community Needs Assessment',
+    tagline: 'Identify community needs and priorities',
+    description:
+      'Every intervention begins with participatory rural appraisals, household diagnostics, and village dialogues to map real socioeconomic gaps, ecological vulnerabilities, and local priorities.',
+    focusPoints: [
+      'Gram Sabha & SHG consultative diagnostics',
+      'Livelihood, nutrition & climate risk profiling',
+      'Traditional knowledge & natural resource mapping',
+    ],
+    accent: 'saffron',
+  },
+  {
+    id: 'participatory-planning',
+    title: 'Participatory Planning',
+    tagline: 'Involve community members in planning',
+    description:
+      'Communities co-design village action plans alongside field specialists, aligning local aspirations with scientific tools, watershed calendars, and public entitlements.',
+    focusPoints: [
+      'Village-level micro-planning & resource budgeting',
+      'Inclusive leadership from women & tribal collectives',
+      'Convergence with government flagship schemes',
+    ],
+    accent: 'ocean',
+  },
+  {
+    id: 'capacity-building',
+    title: 'Capacity Building',
+    tagline: 'Enhance community skills and resources',
+    description:
+      'Training community resource persons, Self-Help Groups, farmer collectives, and youth cadres in agroecology, governance, enterprise management, and digital/financial literacy.',
+    focusPoints: [
+      'Peer-to-peer field schools & skill workshops',
+      'Governance & bookkeeping training for SHGs/FPOs',
+      'Youth entrepreneurship & market-readiness mentoring',
+    ],
+    accent: 'saffron',
+  },
+  {
+    id: 'programme-implementation',
+    title: 'Programme Implementation',
+    tagline: 'Execute planned activities',
+    description:
+      'Coordinated grassroots execution across climate-resilient agriculture, kitchen gardens, WASH, women-led enterprises, and community institutions with local ownership.',
+    focusPoints: [
+      'Seed banks, agroecology & NTFP value chains',
+      'Maternal/child nutrition & preventive health drives',
+      'Soil, water & forest conservation works',
+    ],
+    accent: 'emerald',
+  },
+  {
+    id: 'monitoring-evaluation',
+    title: 'Monitoring & Evaluation',
+    tagline: 'Track progress and assess impact',
+    description:
+      'Continuous participatory tracking, spatial GIS baselines, and transparent social audits ensure accountability, timely course-correction, and measurable household outcomes.',
+    focusPoints: [
+      'Household income & dietary diversity tracking',
+      'GIS watershed & ecological health monitoring',
+      'Community scorecards & transparent governance reviews',
+    ],
+    accent: 'ocean',
+  },
+  {
+    id: 'learning-knowledge',
+    title: 'Learning & Knowledge Sharing',
+    tagline: 'Share insights and best practices',
+    description:
+      'Field evidence is documented into case studies, technical briefs, and peer-learning exchanges with CSOs, academic researchers, and policy stakeholders.',
+    focusPoints: [
+      'Applied field research & documentation',
+      'Farmer-to-farmer & district cross-learning meets',
+      'Policy briefs for block, district & state dialogue',
+    ],
+    accent: 'emerald',
+  },
+  {
+    id: 'scaling-impact',
+    title: 'Scaling Sustainable Impact',
+    tagline: 'Expand successful initiatives',
+    description:
+      'Proven grassroots models—including J-100 Learning Villages and Climate-Resilient Rural Villages—are replicated through institutional partnerships and community federations.',
+    focusPoints: [
+      'Replicating CRRV models across Odisha blocks',
+      'Federating FPOs & SHGs for long-term autonomy',
+      'Institutional & CSR co-financing for scale',
+    ],
+    accent: 'emerald',
+  },
+];
 
 export const OBJECTIVES: ObjectiveItem[] = [
   {
@@ -225,54 +330,56 @@ export const WHO_WE_ARE = {
   ],
   vision: {
     statement:
-      'To create a just, inclusive, and sustainable society where marginalized communities realize their full potential through empowered institutions, resilient livelihoods, and equitable access to resources and opportunities.',
+      'Build an inclusive, equitable, and sustainable society where every community lives with dignity, secure livelihoods, and a healthy environment.',
     image: asset('about/vision.jpg'),
   },
   mission: {
+    statement:
+      'To empower rural, tribal, and marginalized communities by promoting sustainable livelihoods, education, health, natural resource management, research, and community institutions through partnerships, innovation, and participatory development.',
     points: [
-      'Empowering communities with knowledge, leadership, and institutional capacities;',
-      'Strengthening sustainable livelihood opportunities;',
-      'Promoting environment-friendly and climate-resilient practices;',
-      'Facilitating evidence-based policy and multi-stakeholder collaborations.',
+      'Promote sustainable livelihoods, education, and community health;',
+      'Advance natural resource management and ecological conservation;',
+      'Strengthen community institutions, local capacities, and applied research;',
+      'Foster partnerships, innovation, and participatory development.',
     ],
     image: asset('about/mission.jpg'),
   },
   coreValues: [
     {
       index: '01',
-      title: 'Community at the Centre',
+      title: 'People-Centred Development',
       description:
-        'Communities are not passive beneficiaries—they lead planning, implementation, ownership, and accountability.',
+        'We place communities at the heart of every intervention, ensuring that development is participatory, inclusive, and responsive to local needs and aspirations.',
     },
     {
       index: '02',
-      title: 'Good Governance System',
+      title: 'Community Empowerment',
       description:
-        'Ethical, transparent, and participatory institutional frameworks across grassroots collectives and foundation operations.',
+        'We strengthen local institutions, leadership, and capacities to enable communities to become self-reliant and active agents of their own development.',
     },
     {
       index: '03',
-      title: 'Innovation',
+      title: 'Learning and Innovation',
       description:
-        'Combining indigenous ecological wisdom with appropriate technologies, GIS, and green enterprise models.',
+        'We encourage research, innovation, knowledge sharing, and continuous learning to develop evidence-based solutions for emerging development challenges.',
     },
     {
       index: '04',
-      title: 'Evidence-Based Action',
+      title: 'Collaboration and Partnership',
       description:
-        'Interventions grounded in baseline diagnostics, action research, field data, and continuous impact learning.',
+        'We believe that meaningful and lasting development is achieved through strong partnerships with communities, government institutions, civil society organizations, academic institutions, CSR partners, and development agencies.',
     },
     {
       index: '05',
-      title: 'Effective Collaboration',
+      title: 'Integrity and Transparency',
       description:
-        'Converging efforts with government systems, CSOs, academia, and ESG-aligned CSR partners for scalable impact.',
+        'We uphold the highest standards of ethics, accountability, transparency, and professionalism in all our actions and partnerships.',
     },
     {
       index: '06',
-      title: 'Long-Term Impact',
+      title: 'Sustainability',
       description:
-        'Designing durable systems where ecological balance and household prosperity reinforce each other across generations.',
+        'We promote environmentally responsible and climate-resilient development that balances social progress, economic well-being, and ecological conservation.',
     },
   ],
   coreValuesImage: asset('about/core-values.jpg'),

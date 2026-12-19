@@ -1,0 +1,5 @@
+.jf-divider{display:block;width:100%;flex:none;background-position:center;background-size:auto 100%;background-repeat:repeat-x;pointer-events:none}
+.jf-celebration{height:clamp(78px,10.8vw,108px);background-image:url("./svg/celebration.svg")}
+.jf-leaves{height:clamp(23px,3.2vw,32px);background-image:url("./svg/leaves.svg")}
+.jf-checks{height:clamp(10px,1.4vw,14px);background-image:url("./svg/checks.svg")}
+.jf-diamonds{height:clamp(35px,4.8vw,48px);background-image:url("./svg/diamonds.svg")}
