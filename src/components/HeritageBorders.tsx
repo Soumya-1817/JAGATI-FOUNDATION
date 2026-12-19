@@ -20,6 +20,51 @@ export const TribalDivider: React.FC<TribalDividerProps> = ({
   />
 );
 
+/**
+ * Subtle Odisha leaf-inspired tribal corner decoration for showcase photographs.
+ */
+export const TribalPhotoCorners: React.FC = () => (
+  <div className="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      className="absolute top-2.5 right-2.5 h-6 w-6 opacity-90 drop-shadow-xs"
+    >
+      <path d="M4 6H30V32" stroke="#FFFCF7" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M22 6Q16 14 26 20Q30 14 22 6Z" fill="#DF6519" fillOpacity="0.92" />
+      <circle cx="14" cy="11" r="2" fill="#104F37" />
+    </svg>
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      className="absolute bottom-2.5 left-2.5 h-6 w-6 rotate-180 opacity-90 drop-shadow-xs"
+    >
+      <path d="M4 6H30V32" stroke="#FFFCF7" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M22 6Q16 14 26 20Q30 14 22 6Z" fill="#104F37" fillOpacity="0.92" />
+      <circle cx="14" cy="11" r="2" fill="#DF6519" />
+    </svg>
+  </div>
+);
+
+/**
+ * Faint leaf motif watermark tucked cleanly in the corner of donation cards.
+ */
+export const DonationLeafWatermark: React.FC<{ className?: string }> = ({
+  className = '',
+}) => (
+  <svg
+    viewBox="0 0 120 72"
+    fill="none"
+    aria-hidden="true"
+    className={`pointer-events-none select-none opacity-[0.075] ${className}`}
+  >
+    <path d="M10 56C44 52 78 36 108 14" stroke="#0E4D35" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M42 48Q28 34 38 20Q52 28 42 48Z" stroke="#0E4D35" strokeWidth="1.8" fill="#0E4D35" fillOpacity="0.25" />
+    <path d="M68 38Q54 22 66 10Q80 20 68 38Z" stroke="#DF6519" strokeWidth="1.8" fill="#DF6519" fillOpacity="0.25" />
+    <path d="M90 25Q82 14 94 6Q102 16 90 25Z" stroke="#0B4F7A" strokeWidth="1.8" fill="#0B4F7A" fillOpacity="0.25" />
+  </svg>
+);
+
 interface HorizontalWovenBorderProps {
   variant?: 'diamond' | 'pasapalli' | 'kumbha' | 'spire';
   className?: string;

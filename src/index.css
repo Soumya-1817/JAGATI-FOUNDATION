@@ -38,7 +38,22 @@
     margin: 0;
     background-color: var(--color-surface);
     color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.62;
     overflow-x: hidden;
+  }
+
+  p {
+    line-height: 1.62;
+  }
+
+  :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ocean);
+    outline-offset: 2px;
+  }
+
+  html.dark :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline-color: #5eb8f2;
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -113,7 +113,7 @@ export const WhoWeArePage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <SharpFrame className="bg-ocean border-ocean text-white flex flex-col justify-between overflow-hidden" dark>
-              <TiltPicture className="h-64 overflow-hidden border-b border-white/15">
+              <TiltPicture tribalCorners className="aspect-[16/10] w-full overflow-hidden border-b border-white/15">
                 <button
                   type="button"
                   onClick={() =>
@@ -130,6 +130,8 @@ export const WhoWeArePage: React.FC = () => {
                   <img
                     src={WHO_WE_ARE.vision.image}
                     alt="JAGATI Foundation Vision"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </button>
@@ -145,7 +147,7 @@ export const WhoWeArePage: React.FC = () => {
             </SharpFrame>
 
             <SharpFrame className="flex flex-col justify-between overflow-hidden border-t-4 border-t-saffron">
-              <TiltPicture className="h-64 overflow-hidden border-b border-rule">
+              <TiltPicture tribalCorners className="aspect-[16/10] w-full overflow-hidden border-b border-rule/80">
                 <button
                   type="button"
                   onClick={() =>
@@ -162,6 +164,8 @@ export const WhoWeArePage: React.FC = () => {
                   <img
                     src={WHO_WE_ARE.mission.image}
                     alt="JAGATI Foundation Mission"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </button>
@@ -310,11 +314,13 @@ export const WhoWeArePage: React.FC = () => {
                         })
                       }
                       aria-label={`View portrait of ${trustee.name}`}
-                      className="w-32 sm:w-36 shrink-0 border border-rule bg-canvas overflow-hidden cursor-zoom-in block"
+                      className="w-32 sm:w-36 shrink-0 rounded-xl border border-rule/80 bg-canvas overflow-hidden cursor-zoom-in block"
                     >
                       <img
                         src={trustee.photo}
                         alt={trustee.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-44 object-cover object-top"
                       />
                     </button>
@@ -411,11 +417,13 @@ export const WhoWeArePage: React.FC = () => {
                             })
                           }
                           aria-label={`View portrait of ${member.name}`}
-                          className="w-32 sm:w-36 shrink-0 border border-rule bg-canvas overflow-hidden cursor-zoom-in block"
+                          className="w-32 sm:w-36 shrink-0 rounded-xl border border-rule/80 bg-canvas overflow-hidden cursor-zoom-in block"
                         >
                           <img
                             src={member.photo}
                             alt={member.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-44 object-cover object-top"
                           />
                         </button>

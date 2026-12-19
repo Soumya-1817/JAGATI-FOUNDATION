@@ -92,7 +92,7 @@ export async function fetchPublishedCustomProgrammes(): Promise<ProgrammeItem[]>
         closingNote: 'Managed directly through JAGATI Foundation Field Operations.',
         image:
           row.image_url ||
-          `${import.meta.env.BASE_URL}images/hero/field-action-01.jpg`,
+          `${import.meta.env.BASE_URL}images/hero/hero-01.webp`,
         components: comps.map((c: string) => ({
           title: c,
           description: '',

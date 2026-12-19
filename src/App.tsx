@@ -6,7 +6,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -94,16 +94,18 @@ const AnimatedRoutes: React.FC = () => {
 
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ScrollManager />
-      <ScrollProgressBar />
-      <div className="min-h-screen flex flex-col bg-surface text-ink">
-        <Navbar />
-        <AnimatedRoutes />
-        <Footer />
-        <FloatingWhatsApp />
-      </div>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <ScrollManager />
+        <ScrollProgressBar />
+        <div className="min-h-screen flex flex-col bg-surface text-ink">
+          <Navbar />
+          <AnimatedRoutes />
+          <Footer />
+          <FloatingWhatsApp />
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

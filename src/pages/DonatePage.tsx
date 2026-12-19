@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { BRAND, DONATE_DATA } from '../data/siteData';
 import { extractEdgeError, supabase } from '../lib/supabase';
+import { DonationLeafWatermark } from '../components/HeritageBorders';
 import {
   ClipReveal,
   InteractiveCursorCanvas,
@@ -775,7 +776,8 @@ export const DonatePage: React.FC = () => {
 
           {/* Right Official UPI Scan & Pay (ALWAYS VISIBLE) + UTR Submission */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <SharpFrame className="p-6 sm:p-8 space-y-6 border-t-4 border-t-saffron bg-surface">
+            <SharpFrame className="relative overflow-hidden p-6 sm:p-8 space-y-6 border-t-4 border-t-saffron bg-surface">
+              <DonationLeafWatermark className="absolute top-3 right-12 h-16 w-28" />
               <div className="flex items-center justify-between border-b border-rule pb-4">
                 <div>
                   <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ocean font-semibold">
@@ -788,10 +790,11 @@ export const DonatePage: React.FC = () => {
                 <ShieldCheck className="h-6 w-6 text-emerald" />
               </div>
 
-              <TiltPicture className="bg-white p-3 border border-rule mx-auto max-w-[260px] shadow-xs">
+              <TiltPicture className="rounded-xl bg-white p-3 border border-rule mx-auto max-w-[260px] shadow-xs">
                 <img
                   src={BRAND.qrCodeUrl}
                   alt="JAGATI Foundation Scan & Pay UPI QR Code"
+                  decoding="async"
                   className="w-full h-auto object-contain"
                 />
               </TiltPicture>

@@ -48,7 +48,7 @@ import {
   TiltPicture,
 } from '../components/MotionPrimitives';
 import { CycleCarousel } from '../components/CycleCarousel';
-import { TribalDivider } from '../components/HeritageBorders';
+import { TribalDivider, TribalPhotoCorners } from '../components/HeritageBorders';
 import {
   NewsArticleModal,
   PhotoLightboxModal,
@@ -233,6 +233,7 @@ export const HomePage: React.FC = () => {
   }, [slideIdx]);
 
   const currentSlide = HERO_SLIDES[slideIdx];
+  const nextSlide = HERO_SLIDES[(slideIdx + 1) % HERO_SLIDES.length];
 
   return (
     <div>
@@ -260,7 +261,7 @@ export const HomePage: React.FC = () => {
                 </ClipReveal>
 
                 <ClipReveal delay={0.08}>
-                  <p className="max-w-2xl text-base sm:text-lg text-ink-muted leading-[1.7]">
+                  <p className="max-w-[65ch] text-base sm:text-[17px] text-ink-muted leading-[1.62]">
                     {HOME_INTRO.heroIntro}
                   </p>
                 </ClipReveal>
@@ -269,13 +270,13 @@ export const HomePage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-3.5 pt-2">
                     <Link
                       to="/programmes"
-                      className="inline-flex items-center justify-center bg-saffron px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
+                      className="inline-flex items-center justify-center bg-saffron px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-white border border-saffron transition-colors hover:bg-emerald hover:border-emerald"
                     >
                       Explore Programmes
                     </Link>
                     <Link
                       to="/work-with-us"
-                      className="inline-flex items-center justify-center border border-ocean bg-ocean px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-ocean"
+                      className="inline-flex items-center justify-center border border-ocean bg-ocean px-6 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-ocean"
                     >
                       Work With Us
                     </Link>
@@ -333,10 +334,9 @@ export const HomePage: React.FC = () => {
                   if (e.pointerType === 'touch') return;
                   handleSwipeEnd(e.clientX, e.clientY);
                 }}
-                className="relative min-h-[380px] sm:min-h-[450px] border border-rule bg-surface overflow-hidden shadow-sm touch-pan-y select-none cursor-zoom-in"
+                className="relative min-h-[380px] sm:min-h-[450px] rounded-xl border border-rule/80 bg-surface overflow-hidden shadow-sm touch-pan-y select-none cursor-zoom-in"
               >
-                <span className="pointer-events-none absolute top-0 left-0 z-20 h-3.5 w-3.5 border-t-3 border-l-3 border-saffron" />
-                <span className="pointer-events-none absolute bottom-0 right-0 z-20 h-3.5 w-3.5 border-b-3 border-r-3 border-emerald" />
+                <TribalPhotoCorners />
 
                 <AnimatePresence initial={false}>
                   <motion.div
@@ -357,16 +357,15 @@ export const HomePage: React.FC = () => {
                       src={currentSlide.image}
                       alt={currentSlide.caption}
                       draggable={false}
+                      decoding="async"
                       className="h-full w-full object-cover pointer-events-none"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08120e]/90 via-[#08120e]/35 to-transparent" />
                   </motion.div>
                 </AnimatePresence>
-                {/* Preload remaining hero slides for zero-flash transitions */}
+                {/* Preload only the upcoming hero slide for fast initial load */}
                 <div className="hidden" aria-hidden>
-                  {HERO_SLIDES.map((s) => (
-                    <img key={s.id} src={s.image} alt="" />
-                  ))}
+                  <img src={nextSlide.image} alt="" decoding="async" />
                 </div>
 
                 {/* Top bar */}
@@ -400,8 +399,8 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Bottom slide caption + animated timer bars */}
-                <div className="absolute bottom-0 left-0 right-0 z-10 p-5 space-y-3">
+                {/* Bottom slide caption + animated timer bars + 50% white notice */}
+                <div className="absolute bottom-0 left-0 right-0 z-10 px-5 pt-5 pb-3.5 space-y-2.5">
                   <span className="inline-block bg-white/95 border border-rule px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0f1714] font-semibold">
                     {currentSlide.location}
                   </span>
@@ -435,6 +434,9 @@ export const HomePage: React.FC = () => {
                       </button>
                     ))}
                   </div>
+                  <p className="pl-6 font-sans text-[10.5px] tracking-[0.01em] text-white/50 leading-tight">
+                    This picture is AI enhanced , the original picture belongs to JAGATI FOUNDATION
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -447,25 +449,25 @@ export const HomePage: React.FC = () => {
       <TribalDivider variant="checks" />
 
       {/* 3. COMPACT PURPOSE (VISION & MISSION) + HORIZONTAL 6 CORE VALUES STRIP */}
-      <section className="py-10 sm:py-14 bg-surface">
+      <section className="py-12 lg:py-20 bg-surface">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-10">
           {/* Compact Vision & Mission Editorial Band */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             <div className="lg:col-span-4 space-y-3">
-              <SectionTag index="PURPOSE" label="VISION & MISSION" />
+              <SectionTag index="PURPOSE" label="Vision & Mission" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-ink leading-tight">
                 Grounded in Community Leadership & Ecological Harmony
               </h2>
               <div className="flex flex-wrap gap-4 pt-1">
                 <Link
                   to="/who-we-are#vision-mission"
-                  className="font-mono text-xs uppercase tracking-[0.14em] text-ocean font-semibold hover:text-saffron transition-colors"
+                  className="font-display text-sm text-ocean font-semibold hover:text-saffron transition-colors"
                 >
                   About JAGATI Foundation
                 </Link>
                 <Link
                   to="/who-we-are#trustees"
-                  className="font-mono text-xs uppercase tracking-[0.14em] text-emerald font-semibold hover:text-saffron transition-colors"
+                  className="font-display text-sm text-emerald font-semibold hover:text-saffron transition-colors"
                 >
                   Board & Team
                 </Link>
@@ -476,7 +478,7 @@ export const HomePage: React.FC = () => {
               <motion.div
                 whileHover={{ y: -5, scale: 1.01 }}
                 transition={{ duration: 0.22, ease: EXPO_OUT }}
-                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-ocean/10 via-ocean/[0.04] to-surface dark:from-ocean/25 dark:via-ocean/15 dark:to-surface border border-ocean/25 hover:border-ocean/60 hover:shadow-lg p-5 sm:p-6 space-y-2.5 transition-colors cursor-default"
+                className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-ocean/10 via-ocean/[0.04] to-surface dark:from-ocean/25 dark:via-ocean/15 dark:to-surface border border-ocean/25 hover:border-ocean/60 shadow-xs hover:shadow-lg p-5 sm:p-6 space-y-2.5 transition-colors cursor-default"
               >
                 <div className="flex items-center justify-between">
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ocean font-semibold">
@@ -486,10 +488,10 @@ export const HomePage: React.FC = () => {
                     <Compass className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
                   </span>
                 </div>
-                <h3 className="font-display text-lg font-bold uppercase text-ink group-hover:text-ocean transition-colors leading-snug">
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-ocean transition-colors leading-snug">
                   Inclusive, Equitable & Sustainable Society
                 </h3>
-                <p className="text-sm text-ink-muted leading-relaxed">
+                <p className="text-[15px] sm:text-base text-ink-muted leading-[1.6] max-w-[65ch]">
                   {WHO_WE_ARE.vision.statement}
                 </p>
               </motion.div>
@@ -497,7 +499,7 @@ export const HomePage: React.FC = () => {
               <motion.div
                 whileHover={{ y: -5, scale: 1.01 }}
                 transition={{ duration: 0.22, ease: EXPO_OUT }}
-                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald/10 via-emerald/[0.04] to-surface dark:from-emerald/25 dark:via-emerald/15 dark:to-surface border border-emerald/25 hover:border-emerald/60 hover:shadow-lg p-5 sm:p-6 space-y-2.5 transition-colors cursor-default"
+                className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-emerald/10 via-emerald/[0.04] to-surface dark:from-emerald/25 dark:via-emerald/15 dark:to-surface border border-emerald/25 hover:border-emerald/60 shadow-xs hover:shadow-lg p-5 sm:p-6 space-y-2.5 transition-colors cursor-default"
               >
                 <div className="flex items-center justify-between">
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald font-semibold">
@@ -507,10 +509,10 @@ export const HomePage: React.FC = () => {
                     <Target className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                   </span>
                 </div>
-                <h3 className="font-display text-lg font-bold uppercase text-ink group-hover:text-emerald transition-colors leading-snug">
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-emerald transition-colors leading-snug">
                   Empowering Communities Through Collective Action
                 </h3>
-                <p className="text-sm text-ink-muted leading-relaxed">
+                <p className="text-[15px] sm:text-base text-ink-muted leading-[1.6] max-w-[65ch]">
                   {WHO_WE_ARE.mission.statement}
                 </p>
               </motion.div>
@@ -518,17 +520,17 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* All 6 Core Values Together Horizontally With Icons */}
-          <div className="pt-8 border-t border-rule space-y-6">
+          <div className="pt-8 border-t border-rule/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div className="space-y-1.5">
-                <SectionTag index="ETHOS" label="CORE PRINCIPLES" />
+                <SectionTag index="ETHOS" label="Core Principles" />
                 <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-ink">
                   Our Core Values
                 </h2>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-y-6 sm:gap-y-8 xl:gap-y-0 xl:divide-x divide-rule">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-y-6 sm:gap-y-8 xl:gap-y-0 xl:divide-x divide-rule/80">
               {WHO_WE_ARE.coreValues.map((val, idx) => {
                 const style = CORE_VALUE_STYLES[idx % CORE_VALUE_STYLES.length];
                 const Icon = style.icon;
@@ -542,10 +544,10 @@ export const HomePage: React.FC = () => {
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="font-display text-base font-bold uppercase text-ink leading-snug">
+                    <h3 className="font-display text-base font-bold text-ink leading-snug">
                       {val.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+                    <p className="text-sm text-ink-muted leading-[1.6]">
                       {val.description}
                     </p>
                   </div>
@@ -559,16 +561,16 @@ export const HomePage: React.FC = () => {
       <TribalDivider variant="leaves" />
 
       {/* 4. 7-STAGE 3D INTERACTIVE IMPLEMENTATION CYCLE */}
-      <section className="py-14 sm:py-20 bg-surface">
+      <section className="py-12 lg:py-20 bg-surface">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
-          <div className="space-y-3 max-w-3xl">
-            <SectionTag index="APPROACH" label="COMMUNITY ACTION MODEL" />
+          <div className="space-y-3 max-w-[65ch]">
+            <SectionTag index="APPROACH" label="Community Action Model" />
             <ClipReveal>
               <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
                 Our Seven-Stage Implementation Cycle
               </h2>
             </ClipReveal>
-            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+            <p className="text-base sm:text-[17px] text-ink-muted leading-[1.62]">
               Select any stage across the interactive 3D architecture below to see how communities lead every step from baseline assessment to sustainable scale.
             </p>
           </div>
@@ -578,11 +580,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. LATEST NEWS & UPDATES (TOP SECTION — NEWEST FIRST) */}
-      <section className="py-14 sm:py-20 bg-canvas">
+      <section className="py-12 lg:py-20 bg-canvas">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-3">
-              <SectionTag index="LATEST NEWS" label="NEWS & UPDATES" />
+              <SectionTag index="LATEST NEWS" label="News & Updates" />
               <ClipReveal>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.025em] text-ink">
                   Latest News & Updates
@@ -592,13 +594,13 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap gap-3 self-start md:self-auto">
               <Link
                 to="/gallery"
-                className="inline-flex items-center justify-center border border-rule bg-surface px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink hover:border-ocean transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-rule bg-surface px-5 py-3 font-display text-sm font-bold tracking-[0.03em] text-ink hover:border-ocean transition-colors"
               >
                 Photos & Videos Gallery
               </Link>
               <Link
                 to="/news-room"
-                className="inline-flex items-center justify-center border border-ocean px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:bg-ocean hover:text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-ocean px-5 py-3 font-display text-sm font-bold tracking-[0.03em] text-ocean hover:bg-ocean hover:text-white transition-colors"
               >
                 All Updates
               </Link>
@@ -618,10 +620,10 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: EXPO_OUT }}
               >
                 <SharpFrame
-                  className={`h-full rounded-2xl overflow-hidden ${newsStyle.topBar} ${newsStyle.surface}`}
+                  className={`h-full rounded-xl overflow-hidden ${newsStyle.topBar} ${newsStyle.surface}`}
                   contentClassName="flex flex-col"
                 >
-                  <TiltPicture className="relative h-52 overflow-hidden border-b border-rule bg-surface">
+                  <TiltPicture className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule/80 bg-surface">
                     {article.images[0] ? (
                       <button
                         type="button"
@@ -639,15 +641,17 @@ export const HomePage: React.FC = () => {
                         <img
                           src={article.images[0]}
                           alt={article.title}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </button>
                     ) : (
-                      <div className="h-full w-full flex items-center justify-center bg-canvas font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-                        JAGATI Dispatch
+                      <div className="h-full w-full flex items-center justify-center bg-canvas font-mono text-xs text-ink-muted">
+                        JAGATI Field Update
                       </div>
                     )}
-                    <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-white/95 border border-rule px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0f1714]">
+                    <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-white/95 border border-rule px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0f1714]">
                       {article.category}
                     </span>
                   </TiltPicture>
@@ -664,17 +668,17 @@ export const HomePage: React.FC = () => {
                     className="p-6 flex-1 flex flex-col justify-between cursor-pointer group text-left"
                   >
                     <div>
-                      <div className={`font-mono text-[11px] uppercase tracking-[0.12em] font-semibold ${newsStyle.meta}`}>
-                        {article.date} // {article.location}
+                      <div className={`font-mono text-xs font-semibold ${newsStyle.meta}`}>
+                        {article.date} — {article.location}
                       </div>
-                      <h3 className="mt-2.5 font-display text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-ocean transition-colors">
+                      <h3 className="mt-2 font-display text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-ocean transition-colors">
                         {article.title}
                       </h3>
-                      <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                      <p className="mt-2.5 text-[15px] sm:text-base text-ink-muted leading-[1.6] max-w-[65ch]">
                         {article.excerpt}
                       </p>
                     </div>
-                    <div className={`mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] transition-colors ${newsStyle.cta}`}>
+                    <div className={`mt-6 pt-4 border-t border-rule/80 flex items-center justify-between font-display text-sm font-bold transition-colors ${newsStyle.cta}`}>
                       <span>Read Full Update</span>
                     </div>
                   </div>
@@ -689,7 +693,7 @@ export const HomePage: React.FC = () => {
       <TribalDivider variant="diamonds" />
 
       {/* 4. SEVEN CORE OBJECTIVES — CRISP READABLE INDEX */}
-      <section className="py-16 sm:py-24 bg-surface">
+      <section className="py-12 lg:py-20 bg-surface">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-3">
@@ -949,9 +953,9 @@ export const HomePage: React.FC = () => {
                         <TiltPicture
                           className={`relative overflow-hidden border-b ${
                             index === 6
-                              ? 'lg:col-span-4 lg:border-b-0 lg:border-r h-56 lg:h-full'
-                              : 'h-48'
-                          } border-rule`}
+                              ? 'lg:col-span-4 lg:border-b-0 lg:border-r aspect-[16/10] lg:aspect-auto lg:h-full'
+                              : 'aspect-[16/10] w-full'
+                          } border-rule/80`}
                         >
                           <button
                             type="button"
@@ -969,14 +973,16 @@ export const HomePage: React.FC = () => {
                             <img
                               src={prog.image}
                               alt={prog.fullTitle}
+                              loading="lazy"
+                              decoding="async"
                               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                             />
                           </button>
                           <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2">
-                            <span className="bg-white/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0f1714]">
+                            <span className="rounded-md bg-white/95 border border-rule px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0f1714]">
                               {prog.code}
                             </span>
-                            <span className="bg-white/95 border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#0f1714] font-medium">
+                            <span className="rounded-md bg-white/95 border border-rule px-2 py-1 font-mono text-[11px] text-[#0f1714] font-medium">
                               {prog.components.length} Components
                             </span>
                           </div>
@@ -990,19 +996,19 @@ export const HomePage: React.FC = () => {
                         >
                           <div>
                             <div
-                              className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${style.goalText}`}
+                              className={`font-mono text-xs font-semibold ${style.goalText}`}
                             >
-                              GOAL // {prog.goalAcronym}
+                              Goal: {prog.goalAcronym}
                             </div>
                             <h3 className="mt-2 font-display text-xl font-bold text-ink group-hover:text-ocean transition-colors">
                               {prog.shortTitle}
                             </h3>
-                            <p className="mt-2.5 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                            <p className="mt-2.5 text-[15px] sm:text-base text-ink-muted leading-[1.6] max-w-[65ch]">
                               {prog.summary}
                             </p>
                           </div>
 
-                          <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold group-hover:text-saffron transition-colors">
+                          <div className="mt-6 pt-4 border-t border-rule/80 flex items-center justify-between font-display text-sm font-bold text-ink group-hover:text-saffron transition-colors">
                             <span>Inspect {prog.code} Framework</span>
                           </div>
                         </Link>
@@ -1080,7 +1086,7 @@ export const HomePage: React.FC = () => {
                       </div>
                       <Link
                         to={`/work-with-us?track=${track.id}`}
-                        className="mt-6 pt-4 border-t border-rule flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.14em] text-ocean hover:text-saffron transition-colors"
+                        className="mt-6 pt-4 border-t border-rule/80 flex items-center justify-between font-display text-sm font-bold text-ocean hover:text-saffron transition-colors"
                       >
                         <span>Apply / Collaborate</span>
                       </Link>
@@ -1094,10 +1100,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {cmsGallery.length > 0 && (
-        <section className="py-14 sm:py-20 bg-surface">
+        <section className="py-12 lg:py-20 bg-surface">
           <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
             <div className="space-y-3">
-              <SectionTag index="GALLERY" label="RECENT FIELD ARCHIVE" />
+              <SectionTag index="GALLERY" label="Recent Field Archive" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-ink">
                 Latest Field Highlights
               </h2>
@@ -1105,7 +1111,7 @@ export const HomePage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {cmsGallery.slice(0, 6).map((photo) => (
                 <SharpFrame key={photo.id} className="overflow-hidden">
-                  <TiltPicture className="h-56 overflow-hidden border-b border-rule">
+                  <TiltPicture className="aspect-[16/10] w-full overflow-hidden border-b border-rule/80">
                     <button
                       type="button"
                       onClick={() =>
@@ -1122,17 +1128,19 @@ export const HomePage: React.FC = () => {
                       <img
                         src={photo.image_url}
                         alt={photo.caption}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </button>
                   </TiltPicture>
                   <div className="p-4 space-y-1">
                     {photo.location && (
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-saffron font-semibold">
+                      <div className="font-mono text-xs text-saffron font-semibold">
                         {photo.location}
                       </div>
                     )}
-                    <div className="text-sm font-medium text-ink">
+                    <div className="text-[15px] font-medium text-ink leading-snug">
                       {photo.caption}
                     </div>
                   </div>

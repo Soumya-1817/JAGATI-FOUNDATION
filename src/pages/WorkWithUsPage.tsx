@@ -51,26 +51,27 @@ export const WorkWithUsPage: React.FC = () => {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <TiltPicture className="border border-rule bg-surface overflow-hidden border-t-4 border-t-saffron">
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxPhoto({
-                    imageUrl: WORK_WITH_US.image,
-                    caption: 'Collaborate with JAGATI Foundation',
-                    location: 'ESG-Aligned Partnerships & Fieldwork',
-                    tag: 'WORK WITH US',
-                  })
-                }
-                aria-label="View Collaboration photo"
-                className="block h-64 sm:h-72 w-full cursor-zoom-in text-left"
-              >
-                <img
-                  src={WORK_WITH_US.image}
-                  alt="Collaborate with JAGATI Foundation"
-                  className="h-full w-full object-cover"
-                />
-              </button>
+              <TiltPicture tribalCorners className="rounded-xl border border-rule/80 bg-surface overflow-hidden border-t-4 border-t-saffron">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxPhoto({
+                      imageUrl: WORK_WITH_US.image,
+                      caption: 'Collaborate with JAGATI Foundation',
+                      location: 'ESG-Aligned Partnerships & Fieldwork',
+                      tag: 'WORK WITH US',
+                    })
+                  }
+                  aria-label="View Collaboration photo"
+                  className="block h-64 sm:h-72 w-full cursor-zoom-in text-left"
+                >
+                  <img
+                    src={WORK_WITH_US.image}
+                    alt="Collaborate with JAGATI Foundation"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </button>
               <div className="p-3.5 border-t border-rule bg-surface font-mono text-[11px] uppercase tracking-[0.14em] text-ocean font-semibold">
                 ESG-ALIGNED COLLABORATION // CSR • CSO • VOLUNTEERS • INTERNS
               </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Film, Image as ImageIcon, MapPin, Newspaper } from 'lucide-react';
-import { HERO_SLIDES, NEWS_ARTICLES } from '../data/siteData';
+import { NEWS_ARTICLES, ORIGINAL_FIELD_ARCHIVE } from '../data/siteData';
 import { fetchPublishedGalleryPhotos, type GalleryPhotoRecord } from '../lib/cms';
 import {
   ClipReveal,
@@ -68,7 +68,7 @@ export const GalleryPage: React.FC = () => {
   );
 
   const staticPhotos: PhotoTile[] = [
-    ...HERO_SLIDES.map((s) => ({
+    ...ORIGINAL_FIELD_ARCHIVE.map((s) => ({
       id: `hero-${s.id}`,
       imageUrl: s.image,
       caption: s.caption,
@@ -151,10 +151,12 @@ export const GalleryPage: React.FC = () => {
                   onClick={() => setLightboxPhoto(photo)}
                   className="text-left group flex-1 flex flex-col cursor-pointer"
                 >
-                  <TiltPicture className="relative h-60 w-full overflow-hidden border-b border-rule">
+                  <TiltPicture className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule/80">
                     <img
                       src={photo.imageUrl}
                       alt={photo.caption}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 bg-white/95 border border-rule px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0f1714]">

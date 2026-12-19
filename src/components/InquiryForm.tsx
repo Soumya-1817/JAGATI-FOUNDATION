@@ -8,12 +8,14 @@ interface InquiryFormProps {
   defaultTopic?: string;
   heading?: string;
   subtext?: string;
+  bare?: boolean;
 }
 
 export const InquiryForm: React.FC<InquiryFormProps> = ({
   defaultTopic = 'General Inquiry',
   heading = 'Send a Direct Message',
   subtext = 'Write to JAGATI Foundation for CSR partnerships, research collaboration, volunteering, internships, or community enquiries.',
+  bare = false,
 }) => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -35,19 +37,25 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
   )}`;
 
   return (
-    <div className="border border-rule bg-surface p-6 sm:p-8">
-      <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-saffron">
+    <div
+      className={
+        bare
+          ? 'p-6 sm:p-8'
+          : 'rounded-xl border border-rule/80 bg-surface p-6 sm:p-8 shadow-xs'
+      }
+    >
+      <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-saffron font-semibold">
         DIRECT DISPATCH
       </div>
       <h3 className="mt-2 font-display text-2xl font-bold text-ink">{heading}</h3>
-      <p className="mt-2 text-sm text-ink-muted leading-relaxed">{subtext}</p>
+      <p className="mt-2 text-[15px] sm:text-base text-ink-muted leading-[1.6]">{subtext}</p>
 
       {submitted ? (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EXPO_OUT }}
-          className="mt-6 border border-emerald bg-canvas p-6 space-y-4"
+          className="mt-6 rounded-xl border border-emerald bg-canvas p-6 space-y-4"
         >
           <div className="flex items-center gap-3 text-emerald">
             <CheckSquare className="h-5 w-5" />
@@ -99,7 +107,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Your first name"
-                className="w-full border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
+                className="w-full rounded-lg border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
               />
             </div>
             <div>
@@ -111,7 +119,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Your last name"
-                className="w-full border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
+                className="w-full rounded-lg border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
               />
             </div>
           </div>
@@ -127,7 +135,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@organization.org"
-                className="w-full border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
+                className="w-full rounded-lg border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
               />
             </div>
             <div>
@@ -137,7 +145,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               <select
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
+                className="w-full rounded-lg border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors"
               >
                 <option value="General Inquiry">General Inquiry</option>
                 <option value="CSR & Institutional Partnership">CSR & Institutional Partnership</option>
@@ -159,14 +167,14 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Share how you would like to collaborate with JAGATI Foundation..."
-              className="w-full border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors resize-y"
+              className="w-full rounded-lg border border-rule bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-obsidian focus:outline-none transition-colors resize-y"
             />
           </div>
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
-              className="inline-flex items-center justify-center bg-obsidian px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-obsidian px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-canvas hover:bg-saffron transition-colors cursor-pointer"
             >
               Submit Inquiry
             </button>

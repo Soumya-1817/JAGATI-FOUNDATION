@@ -184,6 +184,11 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
+      {/* Transparent Media Note Bar (adapts between translucent black/white across Light & Dark modes) */}
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-3 bg-black/[0.04] dark:bg-white/[0.06] backdrop-blur-sm border-t border-rule/80 text-xs text-ink-muted">
+        <span className="font-semibold text-ink">Visual Notice:</span> Hero showcase visuals are AI-enhanced presentations created exclusively from JAGATI Foundation’s own original field photographs; all gallery, programme, and news photos remain original unedited photographs.
+      </div>
+
       {/* Bottom Legal Bar in Deep Forest Green */}
       <div className="bg-emerald text-white">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 sm:pr-44 lg:pr-48 xl:pr-52 py-4 pb-16 sm:pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/90">

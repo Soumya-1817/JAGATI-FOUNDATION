@@ -215,8 +215,8 @@ export const ContactPage: React.FC = () => {
 
           {/* Right Form + FAQs Accordion */}
           <div className="lg:col-span-7 flex flex-col gap-8">
-            <SharpFrame>
-              <InquiryForm />
+            <SharpFrame className="border-t-4 border-t-saffron">
+              <InquiryForm bare />
             </SharpFrame>
 
             <SharpFrame className="p-6 sm:p-8 space-y-5 border-t-4 border-t-ocean">
@@ -232,7 +232,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="divide-y divide-rule border border-rule bg-canvas">
+              <div className="rounded-lg overflow-hidden divide-y divide-rule border border-rule/80 bg-canvas">
                 {CONTACT_FAQS.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (

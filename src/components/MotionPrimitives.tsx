@@ -10,6 +10,7 @@ import {
   type HTMLMotionProps,
 } from 'framer-motion';
 import { EXPO_OUT } from './motionConfig';
+import { TribalPhotoCorners } from './HeritageBorders';
 
 export const ScrollProgressBar: React.FC = () => {
   const { scrollYProgress } = useScroll();
@@ -234,15 +235,15 @@ export const SharpFrame: React.FC<SharpFrameProps> = ({
       onMouseLeave={handleMouseLeave}
       whileHover={interactive ? { y: -5, scale: 1.008 } : undefined}
       transition={{ duration: 0.22, ease: EXPO_OUT }}
-      className={`relative border ${
+      className={`relative overflow-hidden rounded-xl border shadow-xs ${
         dark
           ? 'border-white/15 bg-obsidian-soft text-canvas'
-          : 'border-rule bg-surface text-ink'
+          : 'border-rule/80 bg-surface text-ink'
       } ${
         interactive
           ? dark
             ? 'group transition-all duration-300 hover:border-saffron/70 hover:shadow-md'
-            : 'group transition-all duration-300 hover:border-ocean hover:shadow-md'
+            : 'group transition-all duration-300 hover:border-ocean/50 hover:shadow-md'
           : ''
       } ${className}`}
       {...rest}
@@ -254,23 +255,6 @@ export const SharpFrame: React.FC<SharpFrameProps> = ({
           className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         />
       )}
-      {/* Sharp architectural corner crosshair ticks */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -top-px -left-px z-10 h-2.5 w-2.5 border-t-2 border-l-2 transition-all duration-300 ${
-          dark
-            ? 'border-saffron/60 group-hover:border-saffron group-hover:h-3.5 group-hover:w-3.5'
-            : 'border-emerald/50 group-hover:border-saffron group-hover:h-3.5 group-hover:w-3.5'
-        }`}
-      />
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -bottom-px -right-px z-10 h-2.5 w-2.5 border-b-2 border-r-2 transition-all duration-300 ${
-          dark
-            ? 'border-saffron/60 group-hover:border-saffron group-hover:h-3.5 group-hover:w-3.5'
-            : 'border-emerald/50 group-hover:border-ocean group-hover:h-3.5 group-hover:w-3.5'
-        }`}
-      />
       <div className={`relative z-10 h-full ${contentClassName}`}>{children}</div>
     </motion.div>
   );
@@ -279,6 +263,7 @@ export const SharpFrame: React.FC<SharpFrameProps> = ({
 interface TiltPictureProps {
   children: React.ReactNode;
   className?: string;
+  tribalCorners?: boolean;
 }
 
 /**
@@ -287,6 +272,7 @@ interface TiltPictureProps {
 export const TiltPicture: React.FC<TiltPictureProps> = ({
   children,
   className = '',
+  tribalCorners = false,
 }) => {
   const normX = useMotionValue(0.5);
   const normY = useMotionValue(0.5);
@@ -313,8 +299,9 @@ export const TiltPicture: React.FC<TiltPictureProps> = ({
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
       whileHover={{ scale: 1.015 }}
       transition={{ duration: 0.25, ease: EXPO_OUT }}
-      className={className}
+      className={`relative ${className}`}
     >
+      {tribalCorners && <TribalPhotoCorners />}
       {children}
     </motion.div>
   );

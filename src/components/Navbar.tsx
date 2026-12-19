@@ -249,7 +249,7 @@ export const Navbar: React.FC = () => {
               isActive('/contact') ? 'text-emerald' : 'text-ink hover:text-emerald'
             }`}
           >
-            Contact
+            Contact Us
             {isActive('/contact') && (
               <motion.span
                 layoutId="nav-active-bar"
